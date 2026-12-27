@@ -1239,47 +1239,24 @@ input:focus-visible {
    Interactive 3D Tensor Medallion & Bio Easter Eggs (Novels · Chess · Baking)
    ========================================================================== */
 
-.rail-plate-btn {
+.rail-emblem {
   width: 60px;
   height: 60px;
-  padding: 0;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--rule);
   flex-shrink: 0;
   background: #ffffff;
-  cursor: pointer;
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color var(--ease);
 }
 
-.rail-plate-btn:hover {
-  background: var(--bg-sand);
-}
-
-.rail-plate-btn svg {
+.rail-emblem img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
   display: block;
-}
-
-.tensor-status {
-  display: inline-block;
-  margin-top: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-  opacity: 0.55;
-  transition: opacity var(--ease), color var(--ease);
-}
-
-.rail-portrait-wrap:hover .tensor-status,
-.tensor-status.visible {
-  opacity: 1;
-  color: var(--ink-primary);
 }
 
 .bio-egg-btn {
