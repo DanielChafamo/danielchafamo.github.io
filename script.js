@@ -486,8 +486,10 @@
             <span class="pub-year-tag">${p.year}</span>
             <span class="pub-title-wrap">
               <span class="pub-title">${escapeHtml(p.title)}</span>
-              <span class="pub-venue-inline">· ${escapeHtml(p.venue)}</span>
-              ${badgeHtml}
+              <span class="pub-meta-inline">
+                <span class="pub-venue-inline">${escapeHtml(p.venue)}</span>
+                ${badgeHtml}
+              </span>
             </span>
             <span class="pub-chevron" aria-hidden="true">${isExpanded ? '−' : '+'}</span>
           </button>
