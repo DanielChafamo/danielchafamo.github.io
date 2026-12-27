@@ -671,131 +671,176 @@
   }
 
   /* ==========================================================================
-     Interactive 3D Tensor Medallion (Pointer Tilt + Click C-ZIPTF Decompose)
+     Living Single-Cell UMAP Cluster Icon (Gentle Drift + Click Re-Cluster)
      ========================================================================== */
-  const tensorSvg = document.getElementById('tensor-svg');
-  const tensorBtn = document.getElementById('tensor-medallion');
-  const tensorStatusEl = document.getElementById('tensor-status');
-  const railEl = document.querySelector('.identity-rail');
+  const umapSvg = document.getElementById('umap-svg');
+  const umapBtn = document.getElementById('umap-medallion');
+  const umapStatusEl = document.getElementById('umap-status');
 
-  if (tensorSvg && tensorBtn) {
-    const VERTS = [
-      [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
-      [-1, -1,  1], [1, -1,  1], [1, 1,  1], [-1, 1,  1]
-    ];
-    const EDGES = [
-      [0,1],[1,2],[2,3],[3,0],
-      [4,5],[5,6],[6,7],[7,4],
-      [0,4],[1,5],[2,6],[3,7]
-    ];
-    const SLICES = [
-      { verts: [[0,-1,-1],[0,1,-1],[0,1,1],[0,-1,1]], offset: [-0.95, 0, 0], fill: '#111111' },
-      { verts: [[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1]], offset: [0, -0.95, 0], fill: '#525252' },
-      { verts: [[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]], offset: [0, 0, 0.95], fill: '#888888' }
-    ];
-    const CELLS = [
-      { pos: [-0.36, -0.22, 0.28], r: 5.2, color: '#111111' },
-      { pos: [ 0.34,  0.18, -0.22], r: 5.8, color: '#444444' },
-      { pos: [ 0.04,  0.42,  0.34], r: 4.0, color: '#777777' }
-    ];
+  if (umapSvg && umapBtn) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const N = 30;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let rotX = 0.52;
-    let rotY = 0.68;
-    let targetX = 0.52;
-    let targetY = 0.68;
-    let decomposed = false;
-    let split = 0;
-    let rafId = null;
-
-    function project([x, y, z], rx, ry) {
-      const cy = Math.cos(ry), sy = Math.sin(ry);
-      const x1 = x * cy - z * sy;
-      const z1 = x * sy + z * cy;
-      const cx = Math.cos(rx), sx = Math.sin(rx);
-      const y2 = y * cx - z1 * sx;
-      const z2 = y * sx + z1 * cx;
-      const scale = 21 / (1 + z2 * 0.14);
-      return [42 + x1 * scale, 42 + y2 * scale, z2];
+    function seeded(i, salt) {
+      const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+      return x - Math.floor(x);
     }
 
-    function drawTensor() {
-      rotX += (targetX - rotX) * 0.12;
-      rotY += (targetY - rotY) * 0.12;
-      const goalSplit = decomposed ? 1 : 0;
-      split += (goalSplit - split) * 0.14;
-
-      const pts = VERTS.map((v) => project(v, rotX, rotY));
-      const edgeOpacity = Math.max(0.14, 0.42 - split * 0.26).toFixed(2);
-
-      let svg = `<g fill="none" stroke="#111111" stroke-width="1" opacity="${edgeOpacity}">`;
-      EDGES.forEach(([a, b]) => {
-        svg += `<line x1="${pts[a][0].toFixed(1)}" y1="${pts[a][1].toFixed(1)}" x2="${pts[b][0].toFixed(1)}" y2="${pts[b][1].toFixed(1)}" />`;
-      });
-      svg += '</g>';
-
-      if (split > 0.02) {
-        SLICES.forEach((sl) => {
-          const sPts = sl.verts.map(([vx, vy, vz]) =>
-            project([vx + sl.offset[0] * split * 0.45, vy + sl.offset[1] * split * 0.45, vz + sl.offset[2] * split * 0.45], rotX, rotY)
-          );
-          const poly = sPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-          svg += `<polygon points="${poly}" fill="${sl.fill}" fill-opacity="${(split * 0.12).toFixed(2)}" stroke="${sl.fill}" stroke-opacity="${(split * 0.65).toFixed(2)}" stroke-width="1" />`;
-        });
+    const STATES = [
+      {
+        label: 'umap · click to cluster',
+        guide: 'axes',
+        pos: (i, k) => {
+          const centers = [[27, 26], [58, 37], [37, 59]];
+          const ang = (i % 10) * 0.628 + seeded(i, 1) * 0.8 + k * 0.9;
+          const rad = 3 + seeded(i, 2) * 10.5;
+          const stretchX = k === 1 ? 0.72 : 1.15;
+          const stretchY = k === 1 ? 1.25 : 0.82;
+          return [
+            centers[k][0] + Math.cos(ang) * rad * stretchX,
+            centers[k][1] + Math.sin(ang) * rad * stretchY
+          ];
+        }
+      },
+      {
+        label: 'pseudotime · lineage',
+        guide: 'lineage',
+        pos: (i, k) => {
+          const t = (i % 10) / 9;
+          const jitter = (seeded(i, 3) - 0.5) * 6.5;
+          if (k === 1) {
+            return [16 + t * 25 + jitter * 0.5, 62 - t * 18 + jitter * 0.7];
+          }
+          if (k === 0) {
+            return [41 + t * 26 + jitter * 0.4, 43 - Math.pow(t, 0.85) * 24 + jitter * 0.6];
+          }
+          return [41 + t * 26 + jitter * 0.4, 45 + Math.pow(t, 0.85) * 20 + jitter * 0.6];
+        }
+      },
+      {
+        label: 'spatial · niche',
+        guide: 'niche',
+        pos: (i, k) => {
+          const ang = ((i % 10) / 10) * Math.PI * 2 + k * 0.42 + seeded(i, 4) * 0.25;
+          const r = k === 0 ? 3 + seeded(i, 5) * 6.5 : k === 1 ? 16 + (seeded(i, 5) - 0.5) * 4.5 : 27 + (seeded(i, 5) - 0.5) * 4.5;
+          return [42 + Math.cos(ang) * r, 42 + Math.sin(ang) * r];
+        }
+      },
+      {
+        label: 'car-t · 2 states',
+        guide: 'split',
+        pos: (i, k) => {
+          const isResp = k === 0 || (k === 1 && i % 2 === 0);
+          const cx = isResp ? 26 : 58;
+          const cy = isResp ? 27 : 57;
+          const ang = seeded(i, 6) * Math.PI * 2;
+          const rad = 2.5 + seeded(i, 7) * 11.5;
+          return [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad];
+        }
       }
+    ];
 
-      CELLS.forEach((c, idx) => {
-        const off = SLICES[idx].offset;
-        const [px, py] = project(
-          [c.pos[0] + off[0] * split * 0.45, c.pos[1] + off[1] * split * 0.45, c.pos[2] + off[2] * split * 0.45],
-          rotX,
-          rotY
-        );
-        svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${c.r}" fill="${c.color}" fill-opacity="0.10" stroke="${c.color}" stroke-width="0.9" stroke-opacity="0.45" />`;
-      });
+    const guideGroup = document.createElementNS(NS, 'g');
+    const dotGroup = document.createElementNS(NS, 'g');
+    umapSvg.appendChild(guideGroup);
+    umapSvg.appendChild(dotGroup);
 
-      svg += `<text x="42" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="#111111" style="font-family:var(--font-serif);opacity:${(1 - split * 0.55).toFixed(2)};">DC</text>`;
-      tensorSvg.innerHTML = svg;
+    let stateIdx = 0;
+    let pointer = null;
 
-      const settled =
-        Math.abs(targetX - rotX) < 0.002 &&
-        Math.abs(targetY - rotY) < 0.002 &&
-        Math.abs(goalSplit - split) < 0.004;
-      if (!settled) {
-        rafId = requestAnimationFrame(drawTensor);
+    const cells = Array.from({ length: N }, (_, i) => {
+      const k = i < 10 ? 0 : i < 20 ? 1 : 2;
+      const [x, y] = STATES[0].pos(i, k);
+      const r = k === 2 ? 2.15 : 1.7 + seeded(i, 8) * 0.95;
+      const el = document.createElementNS(NS, 'circle');
+      el.setAttribute('r', r.toFixed(2));
+      if (k === 0) {
+        el.setAttribute('fill', '#111111');
+      } else if (k === 1) {
+        el.setAttribute('fill', '#737373');
       } else {
-        rafId = null;
+        el.setAttribute('fill', '#ffffff');
+        el.setAttribute('stroke', '#111111');
+        el.setAttribute('stroke-width', '1.1');
+      }
+      dotGroup.appendChild(el);
+      return {
+        i, k, x, y, tx: x, ty: y,
+        phase: seeded(i, 9) * Math.PI * 2,
+        speed: 0.00075 + seeded(i, 10) * 0.00065,
+        amp: 0.95 + seeded(i, 11) * 0.7,
+        el
+      };
+    });
+
+    function drawGuide(kind) {
+      if (kind === 'axes') {
+        guideGroup.innerHTML = `<path d="M10 62 V74 H22" fill="none" stroke="#111111" stroke-width="1" opacity="0.28" stroke-linecap="square" />`;
+      } else if (kind === 'lineage') {
+        guideGroup.innerHTML = `<path d="M16 62 Q34 50 41 44 M41 44 Q54 31 67 20 M41 44 Q54 54 67 64" fill="none" stroke="#111111" stroke-width="0.9" stroke-dasharray="2 2.5" opacity="0.26" />`;
+      } else if (kind === 'niche') {
+        guideGroup.innerHTML = `<circle cx="42" cy="42" r="16" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="2 2.5" opacity="0.22" /><circle cx="42" cy="42" r="27" fill="none" stroke="#111111" stroke-width="0.8" stroke-dasharray="2 2.5" opacity="0.18" />`;
+      } else {
+        guideGroup.innerHTML = `<line x1="16" y1="68" x2="68" y2="16" stroke="#111111" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.28" />`;
       }
     }
 
-    function kickTensor() {
-      if (!rafId) rafId = requestAnimationFrame(drawTensor);
+    function applyState(idx, snap = false) {
+      stateIdx = idx % STATES.length;
+      const st = STATES[stateIdx];
+      drawGuide(st.guide);
+      cells.forEach((c) => {
+        const [nx, ny] = st.pos(c.i, c.k);
+        c.tx = nx;
+        c.ty = ny;
+        if (snap) {
+          c.x = nx;
+          c.y = ny;
+          c.el.setAttribute('cx', c.x.toFixed(1));
+          c.el.setAttribute('cy', c.y.toFixed(1));
+        }
+      });
+      if (umapStatusEl) {
+        umapStatusEl.textContent = st.label;
+        umapStatusEl.classList.toggle('visible', stateIdx !== 0);
+      }
     }
 
-    railEl?.addEventListener('pointermove', (e) => {
-      const rect = railEl.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetY = 0.68 + nx * 1.1;
-      targetX = 0.52 - ny * 0.85;
-      kickTensor();
-    });
-
-    railEl?.addEventListener('pointerleave', () => {
-      targetX = 0.52;
-      targetY = 0.68;
-      kickTensor();
-    });
-
-    tensorBtn.addEventListener('click', () => {
-      decomposed = !decomposed;
-      if (tensorStatusEl) {
-        tensorStatusEl.textContent = decomposed ? 'C-ZIPTF · rank-3' : 'click to factorize';
-        tensorStatusEl.classList.toggle('visible', decomposed);
+    function tick(now) {
+      for (const c of cells) {
+        c.x += (c.tx - c.x) * 0.095;
+        c.y += (c.ty - c.y) * 0.095;
+        let dx = Math.cos(now * c.speed + c.phase) * c.amp;
+        let dy = Math.sin(now * c.speed * 0.85 + c.phase * 1.3) * c.amp;
+        if (pointer) {
+          const vx = c.x - pointer.x;
+          const vy = c.y - pointer.y;
+          const dist = Math.hypot(vx, vy);
+          if (dist < 22 && dist > 0.1) {
+            const push = ((22 - dist) / 22) * 3.6;
+            dx += (vx / dist) * push;
+            dy += (vy / dist) * push;
+          }
+        }
+        c.el.setAttribute('cx', (c.x + dx).toFixed(1));
+        c.el.setAttribute('cy', (c.y + dy).toFixed(1));
       }
-      kickTensor();
-    });
+      requestAnimationFrame(tick);
+    }
 
-    drawTensor();
+    umapBtn.addEventListener('pointermove', (e) => {
+      const rect = umapBtn.getBoundingClientRect();
+      pointer = {
+        x: ((e.clientX - rect.left) / rect.width) * 84,
+        y: ((e.clientY - rect.top) / rect.height) * 84
+      };
+    });
+    umapBtn.addEventListener('pointerleave', () => { pointer = null; });
+    umapBtn.addEventListener('click', () => applyState(stateIdx + 1, reducedMotion));
+
+    applyState(0, true);
+    if (!reducedMotion) requestAnimationFrame(tick);
   }
 
   /* ==========================================================================
