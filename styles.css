@@ -1,86 +1,62 @@
 /* ==========================================================================
    Daniel Chafamo — Monochrome Editorial Split-Rail Academic Portfolio
-   Crisp white canvas, pure black ink, hairline rules, Newsreader, Inter & IBM Plex Mono.
+   Crisp white canvas, pure black ink, hairline rules, Google Sans & Google Sans Code.
    ========================================================================== */
 
 @font-face {
-  font-family: 'Newsreader';
+  font-family: 'Google Sans';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/newsreader-400.woff2') format('woff2');
+  src: url('fonts/google-sans-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Newsreader';
+  font-family: 'Google Sans';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('fonts/newsreader-500.woff2') format('woff2');
+  src: url('fonts/google-sans-500.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Newsreader';
+  font-family: 'Google Sans';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('fonts/newsreader-600.woff2') format('woff2');
+  src: url('fonts/google-sans-600.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Newsreader';
+  font-family: 'Google Sans';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/newsreader-400-italic.woff2') format('woff2');
+  src: url('fonts/google-sans-400-italic.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Newsreader';
+  font-family: 'Google Sans';
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url('fonts/newsreader-500-italic.woff2') format('woff2');
+  src: url('fonts/google-sans-500-italic.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Google Sans Code';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/inter-400.woff2') format('woff2');
+  src: url('fonts/google-sans-code-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Google Sans Code';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('fonts/inter-500.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url('fonts/inter-600.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('fonts/ibm-plex-mono-400.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'IBM Plex Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('fonts/ibm-plex-mono-500.woff2') format('woff2');
+  src: url('fonts/google-sans-code-500.woff2') format('woff2');
 }
 
 :root {
@@ -180,9 +156,9 @@
   --shadow-plate: none;
   --shadow-soft: 0 14px 36px rgba(17, 17, 17, 0.12), 0 2px 8px rgba(17, 17, 17, 0.05);
 
-  --font-serif: 'Newsreader', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --rail-width: 264px;
   --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -686,9 +662,9 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 .section-heading {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.4vw, 1.85rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   font-variant-numeric: lining-nums;
   margin: 0 0 var(--space-5);
   color: var(--ink-primary);
@@ -710,9 +686,9 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 .hero-name {
   font-family: var(--font-serif);
   font-size: var(--text-2xl);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   font-variant-numeric: lining-nums;
   margin: 0 0 var(--space-5);
   color: var(--ink-primary);
@@ -1907,8 +1883,8 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   justify-content: center;
   font-family: var(--font-serif);
   font-size: 1.125rem;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--ink-primary);
   user-select: none;
 }
@@ -2216,8 +2192,8 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: var(--text-xl);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   font-variant-numeric: lining-nums;
   margin: 0;
