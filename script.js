@@ -136,7 +136,7 @@
       venue: 'La Matematica',
       details: '4(2), 486–520',
       citations: 5,
-      doi: 'https://scholar.google.com/citations?user=53oiwGEAAAAJ&hl=en',
+      doi: 'https://doi.org/10.1007/s44007-025-00149-x',
       pubmed: null,
       code: null,
       keywords: 'tensor decomposition algebra omics multi-omics survey review',
@@ -148,7 +148,8 @@
   volume  = {4},
   number  = {2},
   pages   = {486--520},
-  year    = {2025}
+  year    = {2025},
+  doi     = {10.1007/s44007-025-00149-x}
 }`
     },
     {
@@ -194,7 +195,7 @@
       venue: 'Society for Neuro-Oncology (SNO) Annual Meeting',
       details: 'Oral Presentation · Neuro-Oncology 27(Suppl 5), v177',
       citations: null,
-      doi: null, pubmed: null, code: null,
+      doi: 'https://doi.org/10.1093/neuonc/noaf201.0700', pubmed: null, code: null,
       keywords: 'oral presentation sno neuro-oncology glioblastoma car t csf',
       summary: 'Oral talk covering serial CSF and tumor single-cell immune patterns that separate responders from non-responders after bivalent CAR T therapy in recurrent glioblastoma.',
       bibtex: `@inproceedings{chafamo2025sno,
@@ -203,7 +204,8 @@
   booktitle = {Society for Neuro-Oncology Annual Meeting (Neuro-Oncology)},
   volume    = {27},
   pages     = {v177},
-  year      = {2025}
+  year      = {2025},
+  doi       = {10.1093/neuonc/noaf201.0700}
 }`
     },
     {
@@ -219,7 +221,7 @@
       venue: 'Neuro-Oncology / JNEN',
       details: 'Neuro-Oncology 28(Suppl 4) &amp; JNEN 85(6), 579',
       citations: null,
-      doi: null, pubmed: null, code: null,
+      doi: 'https://doi.org/10.1093/neuonc/noag189.028', pubmed: null, code: null,
       keywords: 'postmortem glioblastoma oligodendrocytes spatial single-nucleus',
       summary: 'Single-nucleus RNA-seq and Visium HD spatial data from postmortem glioblastoma brains identifying CD44+/MHC-I+ reactive oligodendrocytes near tumors and candidate FGF-FGFR signaling.',
       bibtex: `@article{peng2026oligodendrocytes,
@@ -227,7 +229,8 @@
   author  = {Peng, Jacqueline J and others and Chafamo, Daniel and others},
   journal = {Neuro-Oncology},
   volume  = {28},
-  year    = {2026}
+  year    = {2026},
+  doi     = {10.1093/neuonc/noag189.028}
 }`
     },
     {
@@ -243,7 +246,7 @@
       venue: 'Journal of Clinical Oncology',
       details: '43(16_suppl), 102',
       citations: 4,
-      doi: null, pubmed: null, code: null,
+      doi: 'https://doi.org/10.1200/JCO.2025.43.16_suppl.102', pubmed: null, code: null,
       keywords: 'asco jco phase 1 clinical trial car t glioblastoma',
       summary: 'ASCO 2025 abstract reporting phase 1 safety, dosing, and early radiographic responses for intracerebroventricular bivalent CAR T cells in recurrent glioblastoma.',
       bibtex: `@article{bagley2025jco,
@@ -253,7 +256,8 @@
   volume  = {43},
   number  = {16\\_suppl},
   pages   = {102},
-  year    = {2025}
+  year    = {2025},
+  doi     = {10.1200/JCO.2025.43.16_suppl.102}
 }`
     },
     {
@@ -294,7 +298,7 @@
       venue: 'Cytotherapy',
       details: '27(5), e21–e22',
       citations: null,
-      doi: null, pubmed: null, code: null,
+      doi: 'https://doi.org/10.1016/j.jcyt.2025.04.036', pubmed: null, code: null,
       keywords: 'cytotherapy longitudinal car t glioblastoma immune',
       summary: 'Serial single-cell analysis of tumor and immune shifts after intracranial CAR T infusion in recurrent glioblastoma.',
       bibtex: `@article{freeburg2025cytotherapy,
@@ -304,7 +308,8 @@
   volume  = {27},
   number  = {5},
   pages   = {e21--e22},
-  year    = {2025}
+  year    = {2025},
+  doi     = {10.1016/j.jcyt.2025.04.036}
 }`
     },
     {
@@ -320,7 +325,7 @@
       venue: 'Gastroenterology',
       details: '169(1), S-1135',
       citations: null,
-      doi: null, pubmed: null, code: null,
+      doi: 'https://doi.org/10.1016/S0016-5085(25)03513-9', pubmed: null, code: null,
       keywords: 'gastroenterology pancreatic cystic neoplasms hereditary',
       summary: 'Clinical cohort study following pancreatic cystic neoplasm progression in patients with hereditary high-risk pancreatic cancer mutations.',
       bibtex: `@article{goebel2025gastro,
@@ -330,7 +335,8 @@
   volume  = {169},
   number  = {1},
   pages   = {S--1135},
-  year    = {2025}
+  year    = {2025},
+  doi     = {10.1016/S0016-5085(25)03513-9}
 }`
     },
     {
@@ -346,7 +352,7 @@
       venue: 'Blood',
       details: '142(Suppl 1), 175',
       citations: null,
-      doi: null, pubmed: null, code: null,
+      doi: 'https://doi.org/10.1182/blood-2023-185522', pubmed: null, code: null,
       keywords: 'blood ash hodgkin lymphoma spatial niche',
       summary: 'ASH abstract presenting early spatial transcriptomic mapping of the tumor neighborhood in classic Hodgkin lymphoma.',
       bibtex: `@article{shanmugam2023blood,
@@ -356,7 +362,8 @@
   volume  = {142},
   number  = {Suppl 1},
   pages   = {175},
-  year    = {2023}
+  year    = {2023},
+  doi     = {10.1182/blood-2023-185522}
 }`
     }
   ];
@@ -1216,7 +1223,15 @@
         cp.textContent = 'Copied ✓';
         setTimeout(() => { cp.textContent = 'Copy BibTeX'; }, 1600);
       };
-      navigator.clipboard ? navigator.clipboard.writeText(pub.bibtex).then(done).catch(done) : done();
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(pub.bibtex).then(done).catch(() => {
+          fallbackCopy(pub.bibtex);
+          done();
+        });
+      } else {
+        fallbackCopy(pub.bibtex);
+        done();
+      }
     }
   });
 
