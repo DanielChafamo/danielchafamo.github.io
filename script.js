@@ -442,8 +442,8 @@
           <text x="136" y="236" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" fill="var(--ink-primary)">D7–14</text>
           <text x="184" y="236" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" fill="var(--ink-muted)">D28+</text>
           <line x1="26" y1="264" x2="194" y2="264" stroke="var(--rule-soft)" stroke-width="1"/>
-          <text x="26" y="280" font-family="var(--font-mono)" font-size="8" fill="var(--ink-primary)">scRNA-seq · paired TCR / BCR</text>
-          <text x="26" y="294" font-family="var(--font-sans)" font-size="8.4" fill="var(--ink-muted)">Longitudinal CSF &amp; tumor tissue</text>
+          <text x="26" y="280" font-family="var(--font-mono)" font-size="7.8" fill="var(--ink-primary)">scRNA-seq · paired TCR / BCR</text>
+          <text x="26" y="294" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-muted)">Longitudinal CSF &amp; tumor tissue</text>
 
           <!-- Connector A -> B -->
           <line x1="206" y1="152" x2="228" y2="152" stroke="var(--ink-primary)" stroke-width="1.25" marker-end="url(#{{P}}ga-arrow-cart)"/>
@@ -453,27 +453,33 @@
           <rect x="232" y="32" width="174" height="274" rx="4" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.2"/>
           <rect x="236" y="36" width="166" height="266" rx="2.5" fill="none" stroke="var(--rule-soft)" stroke-width="0.9"/>
 
-          <!-- Dual-target CAR T & Glioma Synapse -->
+          <!-- Dual-target CAR T & Glioma Immunological Synapse -->
           <use href="#{{P}}sym-tcellDark" x="242" y="66" width="54" height="55"/>
           <text x="269" y="133" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" font-weight="600" fill="var(--ink-primary)">CAR T</text>
 
-          <!-- Upper EGFR scFv receptor (rotated 45° so stem points left to CAR T, Y opens right to Glioma) -->
+          <!-- Target Glioma Cell (drawn before antigen stalks so membrane stalks anchor cleanly) -->
+          <use href="#{{P}}sym-cancer" x="342" y="63" width="54" height="59"/>
+          <text x="369" y="133" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-secondary)">Glioma</text>
+
+          <!-- Upper EGFR CAR transmembrane stalk + intracellular signaling domain + antigen stalk -->
+          <line x1="286" y1="83.7" x2="306.5" y2="83.7" stroke="var(--ink-primary)" stroke-width="1.45" stroke-linecap="round"/>
+          <circle cx="284.5" cy="83.7" r="2" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.1"/>
           <g transform="translate(316,83) rotate(45)">
             <use href="#{{P}}sym-antibody" x="-8" y="-10" width="16" height="19"/>
           </g>
-          <circle cx="334" cy="83" r="3.2" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.2"/>
-          <text x="319" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-secondary)">EGFR</text>
+          <line x1="335" y1="83.5" x2="348.5" y2="83.5" stroke="var(--ink-primary)" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="332" cy="83.5" r="3.1" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.25"/>
+          <text x="319" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-secondary)">EGFR</text>
 
-          <!-- Lower IL-13Ra2 scFv receptor -->
+          <!-- Lower IL-13Ra2 CAR transmembrane stalk + intracellular signaling domain + antigen stalk -->
+          <line x1="284" y1="105.7" x2="306.5" y2="105.7" stroke="var(--ink-primary)" stroke-width="1.45" stroke-linecap="round"/>
+          <circle cx="282.5" cy="105.7" r="2" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.1"/>
           <g transform="translate(316,105) rotate(45)">
             <use href="#{{P}}sym-antibody" x="-8" y="-10" width="16" height="19"/>
           </g>
-          <polygon points="331,105 338,101.5 338,108.5" fill="var(--ink-primary)"/>
+          <line x1="336" y1="105.5" x2="349.5" y2="105.5" stroke="var(--ink-primary)" stroke-width="1.4" stroke-linecap="round"/>
+          <polygon points="329.5,105.5 336.5,102 336.5,109" fill="var(--ink-primary)"/>
           <text x="319" y="125" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-secondary)">IL-13Rα2</text>
-
-          <!-- Target Glioma Cell -->
-          <use href="#{{P}}sym-cancer" x="342" y="63" width="54" height="59"/>
-          <text x="369" y="133" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-secondary)">Glioma</text>
 
           <text x="319" y="153" text-anchor="middle" font-family="var(--font-serif)" font-size="11" fill="var(--ink-primary)">Dual-target engagement</text>
 
@@ -524,15 +530,18 @@
             <circle cx="585" cy="92" r="1.8" fill="var(--ink-muted)"/>
             <circle cx="587" cy="111" r="1.5" fill="var(--ink-muted)"/>
           </g>
-          <text x="460" y="152" font-family="var(--font-mono)" font-size="7.4" fill="var(--ink-secondary)">CD56dim CD16+ NK · PRF1 / GZMB</text>
+          <text x="460" y="152" font-family="var(--font-mono)" font-size="7.4" fill="var(--ink-secondary)">CD56<tspan dy="-2.5" font-size="5.6">dim</tspan><tspan dy="2.5">CD16</tspan><tspan dy="-2.5" font-size="5.6">+</tspan><tspan dy="2.5"> NK · PRF1 / GZMB</tspan></text>
 
-          <!-- Mini NK kinetic plot -->
+          <!-- Mini NK kinetic plot (Responders vs Non-responders baseline) -->
           <rect x="606" y="68" width="128" height="72" rx="3" fill="var(--bg-subtle)" stroke="var(--rule-soft)" stroke-width="1"/>
           <text x="615" y="81" font-family="var(--font-serif)" font-size="9.5" fill="var(--ink-primary)">Early NK surge</text>
-          <line x1="616" y1="124" x2="724" y2="124" stroke="var(--rule)" stroke-width="0.9"/>
-          <path d="M618 124 L618 120 C638 118 652 88 678 86 C698 85 712 94 722 97 L722 124 Z" fill="url(#{{P}}ga-hatch-cart)"/>
-          <path d="M618 120 C638 118 652 88 678 86 C698 85 712 94 722 97" fill="none" stroke="var(--ink-primary)" stroke-width="1.6"/>
-          <text x="670" y="135" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-muted)">D0 → D7 → D14</text>
+          <line x1="615" y1="124" x2="703" y2="124" stroke="var(--rule)" stroke-width="0.9"/>
+          <path d="M617 124 L617 120 C634 118 646 89 669 87 C684 86 694 93 702 96 L702 124 Z" fill="url(#{{P}}ga-hatch-cart)"/>
+          <path d="M617 120 C634 118 646 89 669 87 C684 86 694 93 702 96" fill="none" stroke="var(--ink-primary)" stroke-width="1.6"/>
+          <path d="M617 120 C642 119 674 121 702 120" fill="none" stroke="var(--ink-muted)" stroke-width="1.15" stroke-dasharray="3 2"/>
+          <text x="705" y="98" font-family="var(--font-mono)" font-size="5.9" font-weight="600" fill="var(--ink-primary)">Resp.</text>
+          <text x="705" y="121.5" font-family="var(--font-mono)" font-size="5.8" fill="var(--ink-muted)">Non-r.</text>
+          <text x="660" y="135" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-muted)">D0 → D7 → D14</text>
 
           <!-- Lower Card: Non-Responders -->
           <rect x="448" y="176" width="298" height="130" rx="4" fill="var(--bg-surface)" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="4 2.5"/>
@@ -551,7 +560,7 @@
               <use href="#{{P}}sym-tcell" x="560" y="226" width="29" height="30"/>
             </g>
             <text x="574" y="264" text-anchor="middle" font-family="var(--font-mono)" font-size="6.4" fill="var(--ink-muted)">Teff</text>
-            <text x="460" y="285" font-family="var(--font-serif)" font-size="10.2" fill="var(--ink-primary)">Clonal FOXP3+ Tregs</text>
+            <text x="460" y="285" font-family="var(--font-serif)" font-size="10.2" fill="var(--ink-primary)">Clonal FOXP3<tspan dy="-3" font-size="7.2">+</tspan><tspan dy="3"> Tregs</tspan></text>
             <text x="460" y="297" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-muted)">Shared TCR expansion</text>
           </g>
 
@@ -561,7 +570,7 @@
           <g>
             <use href="#{{P}}sym-macrophage" x="641" y="206" width="60" height="65"/>
             <text x="612" y="285" font-family="var(--font-serif)" font-size="10.2" fill="var(--ink-primary)">Scavenger myeloid</text>
-            <text x="612" y="297" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-muted)">Baseline (t0) niche state</text>
+            <text x="612" y="297" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-muted)">Baseline (t<tspan dy="2" font-size="5.6">0</tspan><tspan dy="-2">) niche state</tspan></text>
           </g>
         </svg>
 `
@@ -593,16 +602,19 @@
           <!-- Zone A: 3-Way Zero-Inflated Tensor -->
           <text x="14" y="23" font-family="var(--font-mono)" font-size="8.2" letter-spacing="0.07em" fill="var(--ink-primary)">A · 3-WAY SINGLE-CELL TENSOR</text>
 
-          <polygon points="48,64 86,38 202,38 164,64" fill="url(#{{P}}ga-hatch-tensor)" stroke="var(--ink-primary)" stroke-width="1.2" stroke-linejoin="round"/>
+          <polygon points="48,64 86,38 202,38 164,64" fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1.2" stroke-linejoin="round"/>
           <polygon points="164,64 202,38 202,148 164,174" fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1.2" stroke-linejoin="round"/>
           <rect x="48" y="64" width="116" height="110" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.35"/>
 
+          <!-- Front face grid (Genes K x Cell Types J) -->
           <line x1="77" y1="64" x2="77" y2="174" stroke="var(--rule-soft)" stroke-width="1"/>
           <line x1="106" y1="64" x2="106" y2="174" stroke="var(--rule-soft)" stroke-width="1"/>
           <line x1="135" y1="64" x2="135" y2="174" stroke="var(--rule-soft)" stroke-width="1"/>
           <line x1="48" y1="91.5" x2="164" y2="91.5" stroke="var(--rule-soft)" stroke-width="1"/>
           <line x1="48" y1="119" x2="164" y2="119" stroke="var(--rule-soft)" stroke-width="1"/>
           <line x1="48" y1="146.5" x2="164" y2="146.5" stroke="var(--rule-soft)" stroke-width="1"/>
+
+          <!-- Receding Cell-Type & Gene grid lines -->
           <line x1="77" y1="64" x2="115" y2="38" stroke="var(--rule-soft)" stroke-width="0.9"/>
           <line x1="106" y1="64" x2="144" y2="38" stroke="var(--rule-soft)" stroke-width="0.9"/>
           <line x1="135" y1="64" x2="173" y2="38" stroke="var(--rule-soft)" stroke-width="0.9"/>
@@ -610,6 +622,22 @@
           <line x1="164" y1="119" x2="202" y2="93" stroke="var(--rule-soft)" stroke-width="0.9"/>
           <line x1="164" y1="146.5" x2="202" y2="120.5" stroke="var(--rule-soft)" stroke-width="0.9"/>
 
+          <!-- Donor-mode (I) depth-slice planes across top & right faces -->
+          <line x1="60.7" y1="55.3" x2="176.7" y2="55.3" stroke="var(--rule)" stroke-width="0.85"/>
+          <line x1="176.7" y1="55.3" x2="176.7" y2="165.3" stroke="var(--rule)" stroke-width="0.85"/>
+          <line x1="73.3" y1="46.7" x2="189.3" y2="46.7" stroke="var(--rule)" stroke-width="0.85"/>
+          <line x1="189.3" y1="46.7" x2="189.3" y2="156.7" stroke="var(--rule)" stroke-width="0.85"/>
+
+          <!-- Sparse non-zero count entries on receding top & right donor slices -->
+          <ellipse cx="81.5" cy="51" rx="3.4" ry="1.8" transform="rotate(-12 81.5 51)" fill="var(--ink-primary)" fill-opacity="0.78"/>
+          <ellipse cx="123.2" cy="42.3" rx="3.0" ry="1.6" transform="rotate(-12 123.2 42.3)" fill="var(--ink-secondary)" fill-opacity="0.62"/>
+          <ellipse cx="155.8" cy="59.7" rx="3.5" ry="1.9" transform="rotate(-12 155.8 59.7)" fill="var(--ink-primary)" fill-opacity="0.82"/>
+          <ellipse cx="170.3" cy="73.5" rx="1.9" ry="3.2" transform="rotate(18 170.3 73.5)" fill="var(--ink-secondary)" fill-opacity="0.66"/>
+          <ellipse cx="183" cy="92.2" rx="2.2" ry="3.7" transform="rotate(18 183 92.2)" fill="var(--ink-primary)" fill-opacity="0.82"/>
+          <ellipse cx="195.7" cy="111.1" rx="1.8" ry="3.0" transform="rotate(18 195.7 111.1)" fill="var(--ink-secondary)" fill-opacity="0.6"/>
+          <ellipse cx="170.3" cy="155.9" rx="2.1" ry="3.4" transform="rotate(18 170.3 155.9)" fill="var(--ink-primary)" fill-opacity="0.76"/>
+
+          <!-- Front slice counts & structural/dropout zeros -->
           <circle cx="62.5" cy="77.8" r="4.8" fill="var(--ink-primary)"/>
           <text x="91.5" y="81" text-anchor="middle" font-family="var(--font-mono)" font-size="8.8" fill="var(--ink-muted)" opacity="0.55">0</text>
           <circle cx="120.5" cy="77.8" r="3.2" fill="var(--ink-secondary)"/>
@@ -636,9 +664,11 @@
           <use href="#{{P}}sym-bcell" x="112.5" y="177" width="16" height="16"/>
           <use href="#{{P}}sym-macrophage" x="141" y="176" width="17" height="18"/>
 
+          <!-- Isometric depth arrow for Donors (I) -->
+          <line x1="41" y1="59" x2="77" y2="34.4" stroke="var(--ink-secondary)" stroke-width="1.05" marker-end="url(#{{P}}ga-arrow-tensor)"/>
           <text x="28" y="119" text-anchor="middle" transform="rotate(-90 28 119)" font-family="var(--font-mono)" font-size="8" fill="var(--ink-secondary)">Genes (K)</text>
           <text x="106" y="205" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" fill="var(--ink-secondary)">Cell Types (J)</text>
-          <text x="144" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" fill="var(--ink-secondary)">Samples / Donors (I)</text>
+          <text x="145" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="7.8" fill="var(--ink-secondary)">Samples / Donors (I)</text>
 
           <!-- Zero-Inflated Histogram Inset -->
           <rect x="14" y="214" width="214" height="92" rx="4" fill="var(--bg-surface)" stroke="var(--rule)" stroke-width="1.1"/>
@@ -679,32 +709,38 @@
 
           <line x1="360" y1="168" x2="360" y2="184" stroke="var(--ink-primary)" stroke-width="1.2" marker-end="url(#{{P}}ga-arrow-tensor)"/>
 
-          <!-- Consensus Aggregation Box -->
+          <!-- Consensus Aggregation Box (Two-step K-means Cluster/Align -> Median) -->
           <rect x="252" y="188" width="216" height="118" rx="4" fill="var(--bg-surface)" stroke="var(--rule)" stroke-width="1.15"/>
-          <text x="264" y="205" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.05em" fill="var(--ink-primary)">CONSENSUS AGGREGATION (scBTF)</text>
+          <text x="261" y="205" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.05em" fill="var(--ink-primary)">CONSENSUS AGGREGATION (scBTF)</text>
 
-          <rect x="264" y="216" width="52" height="17" rx="2.5" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1"/>
-          <text x="290" y="227.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-secondary)">Run 1</text>
-          <rect x="264" y="239" width="52" height="17" rx="2.5" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1"/>
-          <text x="290" y="250.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-secondary)">Run 2</text>
-          <rect x="264" y="262" width="52" height="17" rx="2.5" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2.5 2"/>
-          <text x="290" y="273.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-muted)">Run M</text>
+          <rect x="261" y="216" width="42" height="17" rx="2.5" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1"/>
+          <text x="282" y="227.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="var(--ink-secondary)">Run 1</text>
+          <rect x="261" y="239" width="42" height="17" rx="2.5" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1"/>
+          <text x="282" y="250.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="var(--ink-secondary)">Run 2</text>
+          <rect x="261" y="262" width="42" height="17" rx="2.5" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2.5 2"/>
+          <text x="282" y="273.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="var(--ink-muted)">Run M</text>
 
-          <path d="M316 224 C334 224 334 247 346 247" fill="none" stroke="var(--ink-secondary)" stroke-width="1"/>
-          <line x1="316" y1="247.5" x2="346" y2="247.5" stroke="var(--ink-primary)" stroke-width="1.1"/>
-          <path d="M316 270 C334 270 334 248 346 248" fill="none" stroke="var(--ink-secondary)" stroke-width="1"/>
+          <path d="M303 224.5 C311 224.5 311 247.5 317 247.5" fill="none" stroke="var(--ink-secondary)" stroke-width="0.95"/>
+          <line x1="303" y1="247.5" x2="317" y2="247.5" stroke="var(--ink-primary)" stroke-width="1.05"/>
+          <path d="M303 270.5 C311 270.5 311 247.5 317 247.5" fill="none" stroke="var(--ink-secondary)" stroke-width="0.95"/>
 
-          <circle cx="360" cy="247.5" r="14" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.3"/>
-          <circle cx="360" cy="247.5" r="9.5" fill="url(#{{P}}ga-hatch-tensor)" stroke="var(--rule)" stroke-width="0.8"/>
-          <text x="360" y="250.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-primary)">med</text>
+          <rect x="317" y="229" width="44" height="37" rx="3" fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1.15"/>
+          <text x="339" y="245.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.1" font-weight="600" fill="var(--ink-primary)">Align</text>
+          <text x="339" y="257.5" text-anchor="middle" font-family="var(--font-mono)" font-size="6" fill="var(--ink-muted)">K-means</text>
 
-          <line x1="374" y1="247.5" x2="394" y2="247.5" stroke="var(--ink-primary)" stroke-width="1.2" marker-end="url(#{{P}}ga-arrow-tensor)"/>
+          <line x1="361" y1="247.5" x2="372" y2="247.5" stroke="var(--ink-primary)" stroke-width="1.15" marker-end="url(#{{P}}ga-arrow-tensor)"/>
 
-          <rect x="398" y="224" width="58" height="47" rx="3.5" fill="var(--ink-primary)"/>
-          <text x="427" y="244" text-anchor="middle" font-family="var(--font-serif)" font-size="10" fill="var(--ink-inverse)">Stable</text>
-          <text x="427" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" fill="var(--ink-inverse)" opacity="0.85">Factors</text>
+          <circle cx="386.5" cy="247.5" r="12.5" fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.25"/>
+          <circle cx="386.5" cy="247.5" r="8.5" fill="url(#{{P}}ga-hatch-tensor)" stroke="var(--rule)" stroke-width="0.8"/>
+          <text x="386.5" y="250.3" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-primary)">med</text>
 
-          <text x="360" y="295" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-muted)">Aligns restarts · suppresses run variance</text>
+          <line x1="399" y1="247.5" x2="410" y2="247.5" stroke="var(--ink-primary)" stroke-width="1.15" marker-end="url(#{{P}}ga-arrow-tensor)"/>
+
+          <rect x="412" y="224" width="48" height="47" rx="3.5" fill="var(--ink-primary)"/>
+          <text x="436" y="244" text-anchor="middle" font-family="var(--font-serif)" font-size="9.6" fill="var(--ink-inverse)">Stable</text>
+          <text x="436" y="258" text-anchor="middle" font-family="var(--font-mono)" font-size="7.1" fill="var(--ink-inverse)" opacity="0.85">Factors</text>
+
+          <text x="360" y="295" text-anchor="middle" font-family="var(--font-mono)" font-size="7.1" fill="var(--ink-muted)">Clusters restarts · median-aggregates factors</text>
 
           <line x1="468" y1="148" x2="488" y2="148" stroke="var(--ink-primary)" stroke-width="1.25" marker-end="url(#{{P}}ga-arrow-tensor)"/>
 
@@ -722,8 +758,14 @@
             <rect x="18" y="13" width="58" height="10" rx="1.5" fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1.1"/>
             <rect x="18" y="13" width="28" height="10" fill="var(--ink-primary)"/>
             <rect x="56" y="13" width="12" height="10" fill="var(--ink-primary)" opacity="0.45"/>
-            <polygon points="18,8 34,-4 46,-4 30,8" fill="var(--ink-primary)"/>
-            <text x="50" y="2" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-primary)">a<tspan dy="2" font-size="6.5">1</tspan></text>
+            <!-- Segmented isometric donor vector a1 -->
+            <polygon points="18,8 25,3 36,3 29,8" fill="var(--ink-primary)"/>
+            <polygon points="25,3 32,-2 43,-2 36,3" fill="var(--bg-subtle)"/>
+            <polygon points="32,-2 39,-7 50,-7 43,-2" fill="var(--ink-primary)" opacity="0.48"/>
+            <polygon points="18,8 39,-7 50,-7 29,8" fill="none" stroke="var(--ink-primary)" stroke-width="1.05" stroke-linejoin="round"/>
+            <line x1="25" y1="3" x2="36" y2="3" stroke="var(--ink-primary)" stroke-width="0.7" stroke-opacity="0.45"/>
+            <line x1="32" y1="-2" x2="43" y2="-2" stroke="var(--ink-primary)" stroke-width="0.7" stroke-opacity="0.45"/>
+            <text x="54" y="-1" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-primary)">a<tspan dy="2" font-size="6.5">1</tspan></text>
             <text x="80" y="21" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-primary)">b<tspan dy="2" font-size="6.5">1</tspan></text>
             <text x="6" y="108" text-anchor="middle" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-primary)">c<tspan dy="2" font-size="6.5">1</tspan></text>
             <text x="46" y="108" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" fill="var(--ink-muted)">r = 1</text>
@@ -737,8 +779,14 @@
             <rect x="0" y="68" width="12" height="16" fill="var(--ink-primary)" opacity="0.72"/>
             <rect x="18" y="13" width="58" height="10" rx="1.5" fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1.1"/>
             <rect x="36" y="13" width="26" height="10" fill="url(#{{P}}ga-hatch-dense-tensor)"/>
-            <polygon points="18,8 34,-4 46,-4 30,8" fill="url(#{{P}}ga-hatch-dense-tensor)" stroke="var(--ink-primary)" stroke-width="1"/>
-            <text x="50" y="2" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-secondary)">a<tspan dy="2" font-size="6.5">2</tspan></text>
+            <!-- Segmented isometric donor vector a2 -->
+            <polygon points="18,8 25,3 36,3 29,8" fill="var(--bg-subtle)"/>
+            <polygon points="25,3 32,-2 43,-2 36,3" fill="url(#{{P}}ga-hatch-dense-tensor)"/>
+            <polygon points="32,-2 39,-7 50,-7 43,-2" fill="var(--ink-primary)" opacity="0.72"/>
+            <polygon points="18,8 39,-7 50,-7 29,8" fill="none" stroke="var(--ink-primary)" stroke-width="1.05" stroke-linejoin="round"/>
+            <line x1="25" y1="3" x2="36" y2="3" stroke="var(--ink-primary)" stroke-width="0.7" stroke-opacity="0.45"/>
+            <line x1="32" y1="-2" x2="43" y2="-2" stroke="var(--ink-primary)" stroke-width="0.7" stroke-opacity="0.45"/>
+            <text x="54" y="-1" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-secondary)">a<tspan dy="2" font-size="6.5">2</tspan></text>
             <text x="80" y="21" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-secondary)">b<tspan dy="2" font-size="6.5">2</tspan></text>
             <text x="6" y="108" text-anchor="middle" font-family="var(--font-serif)" font-style="italic" font-size="9" fill="var(--ink-secondary)">c<tspan dy="2" font-size="6.5">2</tspan></text>
             <text x="46" y="108" text-anchor="middle" font-family="var(--font-mono)" font-size="7.4" fill="var(--ink-muted)">r = 2</text>
@@ -775,7 +823,7 @@
       ids: ["nature-2026", "natcomm-2026", "abs-blood-2023"],
       symbols: ['hrs', 'tcellDark', 'tcell', 'bcell', 'macrophage', 'antibody'],
       svg: `
-        <svg class="ga-svg" viewBox="0 0 760 320" role="img" aria-label="Two-panel graphical abstract: Panel A depicts the 31-cell-type spatial niche around a binucleated Hodgkin-Reed-Sternberg cell receiving IL-13 survival signals via IL4R/IL13RA1 validated by CRISPR and blocking antibodies; Panel B depicts a 10M-PBMC paired snATAC and snRNA multiome atlas across 1,108 donors connecting cis-caQTL chromatin peaks to cis-eQTL target genes via 496k enhancer-gene loops">
+        <svg class="ga-svg" viewBox="0 0 760 320" role="img" aria-label="Two-panel graphical abstract: Panel A depicts the 31-cell-type spatial niche around a binucleated Hodgkin-Reed-Sternberg cell receiving IL-13 survival signals via IL4R/IL13RA1 validated by CRISPR and blocking antibodies; Panel B depicts a 10M-PBMC paired snATAC and snRNA multiome atlas across 1,108 donors connecting cis-caQTL chromatin peaks and 119k fine-mapped SNPs to cis-eQTL target expression via 496k enhancer-gene loops">
           <defs>
             {{DEFS}}
             <pattern id="{{P}}ga-hatch-spatial" width="5" height="5" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
@@ -783,6 +831,9 @@
             </pattern>
             <marker id="{{P}}ga-arrow-spatial" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M1.2 1.8L8.5 5L1.2 8.2" fill="none" stroke="var(--ink-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="{{P}}ga-inhibit-spatial" viewBox="0 0 8 12" refX="6" refY="6" markerWidth="6" markerHeight="9" orient="auto">
+              <line x1="6" y1="1" x2="6" y2="11" stroke="var(--ink-primary)" stroke-width="1.8" stroke-linecap="round"/>
             </marker>
           </defs>
 
@@ -826,7 +877,7 @@
           </g>
 
           <use href="#{{P}}sym-tcellDark" x="20" y="229" width="12" height="12"/>
-          <text x="35" y="238" font-family="var(--font-mono)" font-size="6.6" fill="var(--ink-primary)">IL-13+ T</text>
+          <text x="35" y="238" font-family="var(--font-mono)" font-size="6.6" fill="var(--ink-primary)">IL-13<tspan dy="-2.2" font-size="5.2">+</tspan><tspan dy="2.2"> T</tspan></text>
           <use href="#{{P}}sym-macrophage" x="80" y="228" width="13" height="14"/>
           <text x="95" y="238" font-family="var(--font-mono)" font-size="6.6" fill="var(--ink-secondary)">Mac</text>
           <use href="#{{P}}sym-tcell" x="122" y="229" width="12" height="12"/>
@@ -835,24 +886,36 @@
           <text x="180" y="238" font-family="var(--font-mono)" font-size="6.6" fill="var(--ink-muted)">B/Oth</text>
 
           <rect x="236" y="46" width="132" height="202" rx="4" fill="var(--bg-surface)" stroke="var(--rule)" stroke-width="1.15"/>
-          <rect x="268" y="59" width="68" height="19" rx="2.5" fill="var(--ink-primary)"/>
-          <text x="302" y="71.5" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" letter-spacing="0.04em" fill="var(--ink-inverse)">IL-13</text>
-          <line x1="302" y1="78" x2="302" y2="96" stroke="var(--ink-primary)" stroke-width="1.25" marker-end="url(#{{P}}ga-arrow-spatial)"/>
 
-          <rect x="246" y="100" width="112" height="39" rx="3.5" fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1.15"/>
-          <text x="302" y="117" text-anchor="middle" font-family="var(--font-serif)" font-size="10.8" fill="var(--ink-primary)">IL4R / IL13RA1</text>
-          <text x="302" y="131" text-anchor="middle" font-family="var(--font-mono)" font-size="6.9" fill="var(--ink-muted)">Receptor on HRS</text>
+          <!-- Paracrine niche-to-pathway zoom callout (IL-13+ T -> HRS synapse to IL-13 cascade) -->
+          <rect x="141" y="84.5" width="46" height="36" rx="5.5" fill="none" stroke="var(--ink-primary)" stroke-width="0.95" stroke-dasharray="2.5 1.8"/>
+          <path d="M188.5 94 C214 94 218 64 269 64" fill="none" stroke="var(--bg-surface)" stroke-width="3.4"/>
+          <circle cx="187" cy="94" r="1.8" fill="var(--ink-primary)"/>
+          <path d="M187 94 C214 94 218 64 269 64" fill="none" stroke="var(--ink-primary)" stroke-width="1.15" stroke-dasharray="3 2" marker-end="url(#{{P}}ga-arrow-spatial)"/>
 
-          <line x1="302" y1="139" x2="302" y2="157" stroke="var(--ink-primary)" stroke-width="1.25" marker-end="url(#{{P}}ga-arrow-spatial)"/>
+          <rect x="273" y="55" width="58" height="18" rx="2.5" fill="var(--ink-primary)"/>
+          <text x="302" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" letter-spacing="0.04em" fill="var(--ink-inverse)">IL-13</text>
+          <line x1="302" y1="73" x2="302" y2="98.5" stroke="var(--ink-primary)" stroke-width="1.25" marker-end="url(#{{P}}ga-arrow-spatial)"/>
 
-          <rect x="246" y="161" width="112" height="36" rx="3.5" fill="url(#{{P}}ga-hatch-spatial)" stroke="var(--ink-primary)" stroke-width="1.1"/>
-          <text x="302" y="177" text-anchor="middle" font-family="var(--font-serif)" font-size="10.2" fill="var(--ink-primary)">Survival axis</text>
+          <!-- Active antibody blockade inhibiting IL-13 -> IL4R/IL13RA1 -->
+          <line x1="324" y1="85.5" x2="307.5" y2="85.5" stroke="var(--ink-primary)" stroke-width="1.35" marker-end="url(#{{P}}ga-inhibit-spatial)"/>
+          <use href="#{{P}}sym-antibody" x="326.5" y="79" width="11" height="13"/>
+          <text x="340" y="88" font-family="var(--font-mono)" font-size="6.8" font-weight="600" fill="var(--ink-primary)">Ab</text>
+
+          <rect x="246" y="102" width="112" height="38" rx="3.5" fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1.15"/>
+          <text x="302" y="118.5" text-anchor="middle" font-family="var(--font-serif)" font-size="10.8" fill="var(--ink-primary)">IL4R / IL13RA1</text>
+          <text x="302" y="132" text-anchor="middle" font-family="var(--font-mono)" font-size="6.9" fill="var(--ink-muted)">Receptor on HRS</text>
+
+          <line x1="302" y1="140" x2="302" y2="158" stroke="var(--ink-primary)" stroke-width="1.25" marker-end="url(#{{P}}ga-arrow-spatial)"/>
+
+          <rect x="246" y="162" width="112" height="35" rx="3.5" fill="url(#{{P}}ga-hatch-spatial)" stroke="var(--ink-primary)" stroke-width="1.1"/>
+          <text x="302" y="177.5" text-anchor="middle" font-family="var(--font-serif)" font-size="10.2" fill="var(--ink-primary)">Survival axis</text>
           <text x="302" y="190" text-anchor="middle" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-secondary)">Tumor persistence</text>
 
           <line x1="248" y1="207" x2="356" y2="207" stroke="var(--rule-soft)" stroke-width="1"/>
-          <text x="248" y="222" font-family="var(--font-mono)" font-size="7.3" fill="var(--ink-primary)">✓ CRISPR KO screen</text>
+          <text x="248" y="222" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-primary)">✓ CRISPR KO screen</text>
           <use href="#{{P}}sym-antibody" x="247" y="228" width="11" height="13"/>
-          <text x="261" y="237.5" font-family="var(--font-mono)" font-size="7.3" fill="var(--ink-primary)">Blocking Ab</text>
+          <text x="261" y="237.5" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-primary)">Blocking Ab (⊣)</text>
 
           <rect x="14" y="258" width="354" height="48" rx="4" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1"/>
           <text x="26" y="277" font-family="var(--font-serif)" font-size="10.8" fill="var(--ink-primary)">Targetable paracrine survival vulnerability</text>
@@ -885,7 +948,8 @@
           <rect x="484" y="103" width="126" height="15" rx="2.5" fill="var(--bg-surface)" stroke="var(--rule-soft)" stroke-width="0.9"/>
           <text x="547" y="113" text-anchor="middle" font-family="var(--font-mono)" font-size="7.2" fill="var(--ink-primary)">496k enhancer–gene links</text>
 
-          <line x1="408" y1="191" x2="732" y2="191" stroke="var(--ink-primary)" stroke-width="1.35"/>
+          <!-- Genomic locus backbone terminates cleanly after Exon 3 (before RNA mini-chart) -->
+          <line x1="408" y1="191" x2="697" y2="191" stroke="var(--ink-primary)" stroke-width="1.35"/>
           <g fill="var(--bg-subtle)" stroke="var(--ink-primary)" stroke-width="1">
             <circle cx="420" cy="191" r="5"/>
             <circle cx="536" cy="191" r="5"/>
@@ -901,26 +965,33 @@
             <path d="M591 189 Q596 194 601 189"/>
           </g>
 
-          <!-- Left Track: Allelic snATAC Peaks (clean non-overlapping Alt / Ref labels) -->
+          <!-- Left Track: Allelic snATAC Peaks + Fine-mapped causal SNP diamond -->
           <path d="M426 191 C444 191 454 148 472 148 C490 148 500 191 518 191 Z" fill="url(#{{P}}ga-hatch-spatial)" stroke="var(--ink-primary)" stroke-width="1.3"/>
           <path d="M436 191 C449 191 458 170 472 170 C486 170 495 191 508 191" fill="none" stroke="var(--ink-secondary)" stroke-width="1.15" stroke-dasharray="2.5 2"/>
-          <text x="436" y="148" text-anchor="end" font-family="var(--font-mono)" font-size="6.8" fill="var(--ink-primary)">Alt</text>
+          <line x1="472" y1="149" x2="472" y2="183" stroke="var(--ink-primary)" stroke-width="0.85" stroke-dasharray="1.8 1.8" stroke-opacity="0.5"/>
+          <text x="436" y="148" text-anchor="end" font-family="var(--font-mono)" font-size="6.8" font-weight="600" fill="var(--ink-primary)">Alt</text>
           <text x="513" y="176" text-anchor="start" font-family="var(--font-mono)" font-size="6.6" fill="var(--ink-muted)">Ref</text>
           <polygon points="472,184 478,191 472,198 466,191" fill="var(--ink-primary)"/>
-          <text x="472" y="213" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" fill="var(--ink-primary)">cis-caQTL</text>
-          <text x="472" y="226" text-anchor="middle" font-family="var(--font-mono)" font-size="7.1" fill="var(--ink-muted)">338k chromatin peaks</text>
+          <text x="472" y="211" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" fill="var(--ink-primary)">cis-caQTL</text>
+          <text x="472" y="223" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="var(--ink-secondary)">338k chromatin QTLs</text>
+          <polygon points="427,230.5 430.2,233.7 427,236.9 423.8,233.7" fill="var(--ink-primary)"/>
+          <text x="434" y="236" font-family="var(--font-mono)" font-size="6.7" fill="var(--ink-muted)">119k fine-mapped SNPs</text>
 
           <path d="M620 191 L620 164 L642 164" fill="none" stroke="var(--ink-primary)" stroke-width="1.35" marker-end="url(#{{P}}ga-arrow-spatial)"/>
           <rect x="624" y="185" width="18" height="12" rx="1.5" fill="var(--ink-primary)"/>
           <rect x="650" y="185" width="13" height="12" rx="1.5" fill="var(--ink-primary)"/>
           <rect x="671" y="185" width="21" height="12" rx="1.5" fill="var(--ink-primary)"/>
-          <text x="658" y="213" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" fill="var(--ink-primary)">cis-eQTL</text>
-          <text x="658" y="226" text-anchor="middle" font-family="var(--font-mono)" font-size="7.1" fill="var(--ink-muted)">51k immune genes</text>
+          <text x="658" y="211" text-anchor="middle" font-family="var(--font-mono)" font-size="8.2" fill="var(--ink-primary)">cis-eQTL</text>
+          <text x="658" y="223" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="var(--ink-secondary)">51k expression QTLs</text>
+          <text x="658" y="236" text-anchor="middle" font-family="var(--font-mono)" font-size="6.7" fill="var(--ink-muted)">Cell-type allelic RNA</text>
 
-          <line x1="702" y1="181" x2="736" y2="181" stroke="var(--rule)" stroke-width="0.9"/>
-          <rect x="706" y="168" width="11" height="13" rx="1" fill="url(#{{P}}ga-hatch-spatial)" stroke="var(--ink-primary)" stroke-width="0.9"/>
-          <rect x="721" y="152" width="11" height="29" rx="1" fill="var(--ink-primary)"/>
-          <text x="719" y="146" text-anchor="middle" font-family="var(--font-mono)" font-size="6.6" fill="var(--ink-muted)">RNA</text>
+          <!-- Matched Ref (dashed open) vs Alt (hatched dark) RNA expression bars -->
+          <text x="721" y="144" text-anchor="middle" font-family="var(--font-mono)" font-size="6.6" fill="var(--ink-secondary)">RNA</text>
+          <line x1="703" y1="181" x2="739" y2="181" stroke="var(--rule)" stroke-width="1"/>
+          <rect x="707" y="167" width="11" height="14" rx="1" fill="var(--bg-subtle)" stroke="var(--ink-secondary)" stroke-width="1" stroke-dasharray="2.2 1.5"/>
+          <rect x="723" y="150" width="11" height="31" rx="1" fill="url(#{{P}}ga-hatch-spatial)" stroke="var(--ink-primary)" stroke-width="1.2"/>
+          <text x="712.5" y="190.5" text-anchor="middle" font-family="var(--font-mono)" font-size="5.8" fill="var(--ink-muted)">Ref</text>
+          <text x="728.5" y="190.5" text-anchor="middle" font-family="var(--font-mono)" font-size="5.8" font-weight="600" fill="var(--ink-primary)">Alt</text>
 
           <rect x="394" y="258" width="352" height="48" rx="4" fill="var(--bg-subtle)" stroke="var(--rule)" stroke-width="1"/>
           <text x="406" y="277" font-family="var(--font-serif)" font-size="10.8" fill="var(--ink-primary)">Variant-to-function in immune disease</text>
