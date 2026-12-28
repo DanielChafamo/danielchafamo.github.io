@@ -946,7 +946,7 @@
           </div>
           <div class="novel-folio">
             <div class="novel-folio-top">
-              <span class="novel-badge">Volume ${book.roman} · ${book.year}</span>
+              <span class="novel-badge">${book.roman} · ${book.year}</span>
               <div>
                 <h3 class="novel-folio-title">${book.title}</h3>
                 <p class="novel-folio-author">${book.author}</p>
