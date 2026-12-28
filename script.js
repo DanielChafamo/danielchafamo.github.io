@@ -2003,7 +2003,7 @@
     if (pub.citations) metaParts.push(`Cited by ${pub.citations}`);
     const footLeft = isRow
       ? 'Click row to expand citation & BibTeX'
-      : (target.anchor.tagName === 'A' ? 'Opens external paper ↗' : 'Listed in Scholarship below');
+      : (target.anchor.tagName === 'A' ? 'Opens external paper ↗' : 'Listed in Publications below');
 
     return `
       <div class="paper-preview-head">
