@@ -880,7 +880,47 @@
     }
   });
 
+  /* ==========================================================================
+     Toggleable Marginalia & Editorial Reading Progress Thread
+     ========================================================================== */
+  const marginaliaBtns = document.querySelectorAll('[data-marginalia-toggle]');
+  let showMarginalia = false;
+
+  function setMarginalia(on) {
+    showMarginalia = Boolean(on);
+    document.documentElement.classList.toggle('show-marginalia', showMarginalia);
+    marginaliaBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(showMarginalia)));
+    updateReadingThread();
+  }
+
+  marginaliaBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setMarginalia(!showMarginalia));
+  });
+
+  function updateReadingThread() {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 8 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+    doc.style.setProperty('--read-progress', `${pct.toFixed(2)}%`);
+  }
+
+  window.addEventListener('scroll', updateReadingThread, { passive: true });
+  window.addEventListener('resize', updateReadingThread, { passive: true });
+
+  const origRenderPubs = renderPublications;
+  renderPublications = function () {
+    origRenderPubs();
+    requestAnimationFrame(updateReadingThread);
+  };
+
+  const origSetPage = setPage;
+  setPage = function (page, opts) {
+    origSetPage(page, opts);
+    requestAnimationFrame(updateReadingThread);
+  };
+
   updateCounts();
   renderPublications();
   syncFromHash();
+  updateReadingThread();
 })();
