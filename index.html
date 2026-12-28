@@ -24,7 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
   <script>
     try {
       if (localStorage.getItem('dc-theme') === 'dark') {
@@ -194,7 +194,7 @@
             <h2 class="section-label" id="research-heading" style="margin-bottom:20px;">03 / Research Focus</h2>
 
             <div class="research-tracks">
-              <article class="track-item">
+              <article class="track-item" data-track-card="cart">
                 <div class="track-head">
                   <h3 class="track-title">I. Tumor-Immune Remodeling in Cancer Immunotherapy</h3>
                   <span class="track-venues">Cell 2026 · Nat Med 2025</span>
@@ -203,11 +203,15 @@
                   In UPenn’s phase 1 trial of bivalent EGFR/IL-13Rα2 CAR T cells for recurrent glioblastoma, I analyzed serial CSF and tumor samples using single-cell RNA-seq and TCR/BCR sequencing. Even though the infused CAR T cells activated across patients, clinical outcomes tracked the <strong>endogenous immune compartment</strong>. Responders expanded cytotoxic CD56<sup>dim</sup>CD16<sup>+</sup> NK cells early, while non-responders had clonal Treg expansion and baseline scavenger myeloid states.
                 </p>
                 <div class="track-filter-row">
-                  <button type="button" class="track-filter-btn" data-topic-filter="cart">Related papers ↓</button>
+                  <button type="button" class="track-toggle-btn" data-track-toggle="cart" aria-expanded="false" aria-controls="track-drawer-cart">
+                    <span class="track-toggle-label">Graphical abstract &amp; papers</span>
+                    <span class="track-toggle-glyph" aria-hidden="true">+</span>
+                  </button>
                 </div>
+                <div class="track-drawer" id="track-drawer-cart" hidden></div>
               </article>
 
-              <article class="track-item">
+              <article class="track-item" data-track-card="tensor">
                 <div class="track-head">
                   <h3 class="track-title">II. Statistical &amp; Tensor Methods for Genomics</h3>
                   <span class="track-venues">BMC Bioinf 2024 · La Mat 2025</span>
@@ -216,11 +220,15 @@
                   Single-cell datasets are naturally multi-dimensional (<em>samples × cell types × genes</em>) and heavily zero-inflated. I built <strong>C-ZIPTF</strong> (<a href="https://github.com/klarman-cell-observatory/scBTF" target="_blank" rel="noopener noreferrer">scBTF</a>), a zero-inflated Poisson tensor factorization method with consensus aggregation, which avoids flattening data into matrices and improved reconstruction accuracy by up to <strong>2.4×</strong> while recovering more consistent gene programs. I have also written genetic demultiplexing pipelines for pooled single-cell multiome cohorts.
                 </p>
                 <div class="track-filter-row">
-                  <button type="button" class="track-filter-btn" data-topic-filter="tensor">Related papers ↓</button>
+                  <button type="button" class="track-toggle-btn" data-track-toggle="tensor" aria-expanded="false" aria-controls="track-drawer-tensor">
+                    <span class="track-toggle-label">Graphical abstract &amp; papers</span>
+                    <span class="track-toggle-glyph" aria-hidden="true">+</span>
+                  </button>
                 </div>
+                <div class="track-drawer" id="track-drawer-tensor" hidden></div>
               </article>
 
-              <article class="track-item">
+              <article class="track-item" data-track-card="spatial">
                 <div class="track-head">
                   <h3 class="track-title">III. Spatial Microenvironments &amp; Population Immune Genetics</h3>
                   <span class="track-venues">Nature 2026 · Nat Comm 2026</span>
@@ -229,8 +237,12 @@
                   With collaborators at the Broad, we mapped the 31-cell-type neighborhood around malignant Hodgkin-Reed-Sternberg cells and found <strong>IL-13 / IL4R-IL13RA1</strong> signaling as a survival pathway backed up by CRISPR screens and blocking antibodies. I also worked on a <strong>10M-PBMC paired snATAC/snRNA multiome atlas</strong> across 1,108 donors to trace how non-coding variants affect chromatin accessibility and gene expression in immune disease.
                 </p>
                 <div class="track-filter-row">
-                  <button type="button" class="track-filter-btn" data-topic-filter="spatial">Related papers ↓</button>
+                  <button type="button" class="track-toggle-btn" data-track-toggle="spatial" aria-expanded="false" aria-controls="track-drawer-spatial">
+                    <span class="track-toggle-label">Graphical abstract &amp; papers</span>
+                    <span class="track-toggle-glyph" aria-hidden="true">+</span>
+                  </button>
                 </div>
+                <div class="track-drawer" id="track-drawer-spatial" hidden></div>
               </article>
             </div>
           </section>
@@ -238,11 +250,6 @@
           <!-- 04 · Scholarship (Compact) -->
           <section class="editorial-section" id="publications" aria-labelledby="pub-heading">
             <h2 class="section-label" id="pub-heading" style="margin-bottom:16px;">04 / Scholarship</h2>
-
-            <div class="active-topic-banner" id="active-topic-banner">
-              <span id="active-topic-label"></span>
-              <button type="button" class="track-filter-btn" id="clear-topic-btn">Show all ✕</button>
-            </div>
 
             <div class="pub-controls">
               <div class="segmented-filters" role="group" aria-label="Filter publications">
@@ -273,6 +280,6 @@
     </main>
   </div>
 
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=19"></script>
 </body>
 </html>
