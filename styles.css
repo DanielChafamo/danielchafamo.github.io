@@ -22,11 +22,14 @@
   --accent-terracotta: #111111;
   --accent-terracotta-soft: rgba(17, 17, 17, 0.06);
 
-  --rule: #1a1a1a;
-  --rule-soft: rgba(17, 17, 17, 0.14);
+  --rule: #d4d4d4;
+  --rule-soft: #e8e8e8;
   --rule-strong: #111111;
 
+  --seal-outer: #111111;
   --seal-inner: rgba(17, 17, 17, 0.45);
+  --underline-prose: rgba(17, 17, 17, 0.34);
+  --underline-egg: rgba(17, 17, 17, 0.52);
   --egg-hover-bg: rgba(17, 17, 17, 0.05);
   --drawer-shadow: 0 2px 10px rgba(17, 17, 17, 0.035);
 
@@ -88,11 +91,14 @@ html[data-theme="dark"] {
   --accent-terracotta: #f2f2f2;
   --accent-terracotta-soft: rgba(242, 242, 242, 0.08);
 
-  --rule: #343434;
-  --rule-soft: rgba(242, 242, 242, 0.14);
+  --rule: #333333;
+  --rule-soft: #242424;
   --rule-strong: #f2f2f2;
 
+  --seal-outer: rgba(242, 242, 242, 0.72);
   --seal-inner: rgba(242, 242, 242, 0.42);
+  --underline-prose: rgba(242, 242, 242, 0.36);
+  --underline-egg: rgba(242, 242, 242, 0.54);
   --egg-hover-bg: rgba(242, 242, 242, 0.08);
   --drawer-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
   --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.62), 0 2px 10px rgba(0, 0, 0, 0.35);
@@ -602,13 +608,15 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 .prose a {
   color: var(--ink-primary);
   text-decoration: underline;
-  text-decoration-color: var(--ink-primary);
+  text-decoration-color: var(--underline-prose);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--ease), color var(--ease);
 }
 
 .prose a:hover {
-  opacity: 0.65;
+  opacity: 1;
+  text-decoration-color: var(--ink-primary);
 }
 
 .prose strong {
@@ -1169,6 +1177,10 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   border-top: 1px solid var(--rule-soft);
 }
 
+.pub-row.year-group-start {
+  border-top: 1px solid var(--rule);
+}
+
 .pub-row:first-child {
   border-top: none;
 }
@@ -1465,8 +1477,15 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 
 .milestone-text a {
   text-decoration: underline;
+  text-decoration-color: var(--underline-prose);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--ease), color var(--ease);
+}
+
+.milestone-text a:hover {
+  opacity: 1;
   text-decoration-color: var(--ink-primary);
-  text-underline-offset: 2px;
 }
 
 /* Colophon Footer */
@@ -1569,7 +1588,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   height: 60px;
   padding: 3px;
   border-radius: 10px;
-  border: 1px solid var(--rule);
+  border: 1.25px solid var(--seal-outer);
   background: var(--bg-surface);
   flex-shrink: 0;
   display: flex;
@@ -1596,7 +1615,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 .bio-egg-btn {
   background: none;
   border: none;
-  border-bottom: 1.5px dotted var(--ink-primary);
+  border-bottom: 1px dotted var(--underline-egg);
   padding: 0 2px;
   font-family: inherit;
   font-size: inherit;
@@ -1606,23 +1625,26 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 }
 
 .bio-egg-btn::after {
-  content: '✦';
-  font-size: 0.56em;
+  content: '†';
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 0.68em;
+  line-height: 0;
   vertical-align: super;
-  margin-left: 2px;
+  margin-left: 1.5px;
   color: var(--ink-primary);
-  opacity: 0.55;
+  opacity: 0.62;
   transition: opacity var(--ease);
 }
 
 .bio-egg-btn:hover {
   background: var(--egg-hover-bg);
-  border-bottom-style: solid;
+  border-bottom: 1px solid var(--ink-primary);
   border-radius: 2px;
 }
 
 .bio-egg-btn.active {
-  border-bottom: 2px solid var(--ink-primary);
+  border-bottom: 1.5px solid var(--ink-primary);
   font-weight: 500;
 }
 
