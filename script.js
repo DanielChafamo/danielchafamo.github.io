@@ -618,8 +618,8 @@
     const papersHtml = pubs.map((p) => {
       const primaryUrl = p.doi || p.pubmed || p.code;
       const titleHtml = primaryUrl
-        ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer">${p.title}</a>`
-        : p.title;
+        ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" data-paper-preview="${p.id}" data-preview-compact="1">${p.title}</a>`
+        : `<span data-paper-preview="${p.id}" data-preview-compact="1" tabindex="0">${p.title}</span>`;
       const badgeHtml = p.badge ? `<span class="pub-badge">${p.badge}</span>` : '';
       const links = [];
       if (p.doi) links.push(`<a href="${p.doi}" target="_blank" rel="noopener noreferrer">DOI ↗</a>`);
@@ -1149,6 +1149,7 @@
             <span class="egg-subtitle">· Three Favorites</span>
           </div>
           <div class="egg-header-right">
+            <span class="egg-kbd-hint" aria-hidden="true">← →</span>
             <div class="chess-tabs" role="group" aria-label="Select novel">${tabsHtml}</div>
             <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
           </div>
@@ -1220,6 +1221,7 @@
             <span class="egg-title">Chess History</span>
           </div>
           <div class="egg-header-right">
+            <span class="egg-kbd-hint" aria-hidden="true">← →</span>
             <div class="chess-tabs" role="group" aria-label="Select classic game">${tabsHtml}</div>
             <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
           </div>
@@ -1430,6 +1432,192 @@
       applyTheme(next, true);
     });
   });
+
+  /* Subtle ← / → & Escape keyboard navigation for Bookshelf and Chess drawers */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      hidePaperPreview(true);
+      if (activeEgg) {
+        setEgg(null);
+      }
+      return;
+    }
+
+    if (!activeEgg) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      e.preventDefault();
+      if (activeEgg === 'novels') {
+        novelIdx = (novelIdx + delta + FAVORITE_NOVELS.length) % FAVORITE_NOVELS.length;
+        renderEgg();
+      } else if (activeEgg === 'chess') {
+        resetChess(classicIdx + delta);
+      }
+    }
+  });
+
+  /* Interactive Paper Preview on Hover / Keyboard Focus */
+  const pubById = new Map(PUBLICATIONS.map((p) => [p.id, p]));
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let previewEl = null;
+  let previewAnchor = null;
+  let previewShowTimer = null;
+  let previewHideTimer = null;
+
+  function ensurePreviewEl() {
+    if (previewEl) return previewEl;
+    previewEl = document.createElement('div');
+    previewEl.id = 'paper-preview-card';
+    previewEl.className = 'paper-preview';
+    previewEl.setAttribute('role', 'tooltip');
+    previewEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(previewEl);
+    return previewEl;
+  }
+
+  function resolvePreviewTarget(el) {
+    if (!el || el.nodeType !== 1) return null;
+    const direct = el.closest('[data-paper-preview]');
+    if (direct) {
+      const id = direct.dataset.paperPreview;
+      return pubById.has(id)
+        ? { anchor: direct, pub: pubById.get(id), isRow: false, compact: direct.dataset.previewCompact === '1' }
+        : null;
+    }
+    const rowTrigger = el.closest('.pub-trigger[data-toggle-row]');
+    if (rowTrigger && rowTrigger.getAttribute('aria-expanded') !== 'true') {
+      const id = rowTrigger.dataset.toggleRow;
+      return pubById.has(id)
+        ? { anchor: rowTrigger, pub: pubById.get(id), isRow: true, compact: true }
+        : null;
+    }
+    return null;
+  }
+
+  function renderPreviewContent(target) {
+    const { pub, isRow, compact } = target;
+    const authorsLine = pub.authorsExtra
+      ? `${pub.authorsShort} et al., ${pub.authorsTail}`
+      : pub.authorsShort;
+    const metaParts = [String(pub.year)];
+    if (pub.badge) metaParts.push(pub.badge);
+    if (pub.citations) metaParts.push(`Cited by ${pub.citations}`);
+    const footLeft = isRow
+      ? 'Click row to expand citation & BibTeX'
+      : (target.anchor.tagName === 'A' ? 'Opens external paper ↗' : 'Listed in Scholarship below');
+
+    return `
+      <div class="paper-preview-head">
+        <span class="paper-preview-venue">${escapeHtml(pub.venue)}</span>
+        <span class="paper-preview-meta">${escapeHtml(metaParts.join(' · '))}</span>
+      </div>
+      ${compact ? '' : `<p class="paper-preview-title">${escapeHtml(pub.title)}</p>`}
+      <p class="paper-preview-authors">${authorsLine}</p>
+      <p class="paper-preview-summary">${escapeHtml(pub.summary)}</p>
+      <div class="paper-preview-foot">
+        <span>${footLeft}</span>
+        <span>${pub.details}</span>
+      </div>
+    `;
+  }
+
+  function positionPreview(anchor) {
+    if (!previewEl || !anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const cardW = previewEl.offsetWidth || 392;
+    const cardH = previewEl.offsetHeight || 180;
+    const gap = 10;
+    const pad = 12;
+
+    let left = rect.left;
+    if (left + cardW > window.innerWidth - pad) {
+      left = window.innerWidth - cardW - pad;
+    }
+    if (left < pad) left = pad;
+
+    const spaceAbove = rect.top - pad;
+    const spaceBelow = window.innerHeight - rect.bottom - pad;
+    let top;
+    if (spaceAbove >= cardH + gap || spaceAbove >= spaceBelow) {
+      top = Math.max(pad, rect.top - cardH - gap);
+    } else {
+      top = Math.min(window.innerHeight - cardH - pad, rect.bottom + gap);
+    }
+
+    previewEl.style.left = `${Math.round(left)}px`;
+    previewEl.style.top = `${Math.round(top)}px`;
+  }
+
+  function showPaperPreview(target) {
+    if (!target) return;
+    clearTimeout(previewHideTimer);
+    const el = ensurePreviewEl();
+    previewAnchor = target.anchor;
+    el.innerHTML = renderPreviewContent(target);
+    el.setAttribute('aria-hidden', 'false');
+    el.classList.add('visible');
+    positionPreview(target.anchor);
+  }
+
+  function hidePaperPreview(immediate = false) {
+    clearTimeout(previewShowTimer);
+    clearTimeout(previewHideTimer);
+    const doHide = () => {
+      previewAnchor = null;
+      if (!previewEl) return;
+      previewEl.classList.remove('visible');
+      previewEl.setAttribute('aria-hidden', 'true');
+    };
+    if (immediate) doHide();
+    else previewHideTimer = setTimeout(doHide, 85);
+  }
+
+  document.addEventListener('mouseover', (e) => {
+    if (!canHoverFine.matches) return;
+    const target = resolvePreviewTarget(e.target);
+    if (!target) return;
+    if (previewAnchor === target.anchor && previewEl?.classList.contains('visible')) {
+      clearTimeout(previewHideTimer);
+      return;
+    }
+    clearTimeout(previewShowTimer);
+    clearTimeout(previewHideTimer);
+    previewShowTimer = setTimeout(() => showPaperPreview(target), 210);
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    if (!canHoverFine.matches) return;
+    const target = resolvePreviewTarget(e.target);
+    if (!target) return;
+    if (e.relatedTarget && target.anchor.contains(e.relatedTarget)) return;
+    hidePaperPreview(false);
+  });
+
+  document.addEventListener('focusin', (e) => {
+    const target = resolvePreviewTarget(e.target);
+    if (!target) return;
+    try {
+      if (!target.anchor.matches(':focus-visible')) return;
+    } catch (_) {
+      return;
+    }
+    clearTimeout(previewShowTimer);
+    showPaperPreview(target);
+  });
+
+  document.addEventListener('focusout', (e) => {
+    if (!previewAnchor) return;
+    if (e.relatedTarget && previewAnchor.contains(e.relatedTarget)) return;
+    hidePaperPreview(true);
+  });
+
+  document.addEventListener('click', () => hidePaperPreview(true), true);
+  window.addEventListener('scroll', () => hidePaperPreview(true), { passive: true });
+  window.addEventListener('resize', () => hidePaperPreview(true), { passive: true });
 
   updateCounts();
   renderPublications();
