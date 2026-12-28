@@ -25,7 +25,7 @@
       pubmed: 'https://pubmed.ncbi.nlm.nih.gov/42296961/',
       code: null,
       keywords: 'glioblastoma gbm car t immunotherapy endogenous immune nk treg myeloid single-cell csf',
-      summary: 'Longitudinal single-cell profiling of cerebrospinal fluid (CSF) and tumor samples from NCT05168423 shows that although CAR T cells activate across all patients, clinical outcomes track divergent remodeling of the endogenous immune compartment: early cytotoxic CD56dimCD16+ NK-cell expansion characterizes responders, whereas clonal Treg expansion and baseline immunosuppressive scavenger myeloid states characterize non-responders.',
+      summary: 'We profiled serial CSF and tumor samples from trial NCT05168423 at single-cell resolution. Infused CAR T cells activated in both groups, but clinical response tracked the host immune compartment: responders expanded cytotoxic CD56dimCD16+ NK cells early, while non-responders had clonal Treg expansion and baseline scavenger myeloid states.',
       bibtex: `@article{freeburg2026endogenous,
   title   = {The critical role of the endogenous immune compartment after CAR T cell therapy in recurrent GBM},
   author  = {Freeburg, Nelson F and Chafamo, Daniel and Konanur Gopikrishna, Gayathri and Murphy, Regan M and Peng, Jacqueline J and others},
@@ -54,7 +54,7 @@
       pubmed: 'https://pubmed.ncbi.nlm.nih.gov/42816628/',
       code: null,
       keywords: 'multiome immune atlas eqtl caqtl snatac snrna pbmc genetics broad',
-      summary: 'Paired snATAC-seq and snRNA-seq across 10 million PBMCs from 1,108 Finnish individuals mapping 51,083 cis-eQTLs, 338,100 cis-caQTLs, 119,094 fine-mapped variants, and 496,488 enhancer–gene links—demonstrating mechanistic regulatory hierarchies and multi-layered buffering of constrained immune disease genes.',
+      summary: 'Paired snATAC-seq and snRNA-seq of 10 million PBMCs from 1,108 Finnish donors, mapping 51,083 cis-eQTLs, 338,100 cis-caQTLs, 119,094 fine-mapped variants, and 496,488 enhancer-gene links to trace how immune disease variants act across cell types.',
       bibtex: `@article{kanai2026population,
   title   = {Population-scale immune multiome atlas reveals regulatory disease mechanisms},
   author  = {Kanai, Masahiro and Delorey, Toni M and Honkanen, Jarno and others and Chafamo, Daniel and others},
@@ -82,7 +82,7 @@
       pubmed: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12827949/',
       code: null,
       keywords: 'hodgkin lymphoma spatial transcriptomics microenvironment il13 broad',
-      summary: 'Spatial and single-cell transcriptional profiling charts a 31-cell-type niche surrounding malignant Hodgkin–Reed–Sternberg cells, nominating IL-13 / IL4R–IL13RA1 signaling as a tumor survival dependency validated by CRISPR screens and blocking antibodies.',
+      summary: 'Spatial and single-cell transcriptomics across 31 cell types around malignant Hodgkin-Reed-Sternberg cells pointed to IL-13 / IL4R-IL13RA1 signaling as a tumor survival factor, which held up in CRISPR screens and antibody blockade.',
       bibtex: `@article{shanmugam2026hodgkin,
   title   = {Genome-scale spatial mapping of the Hodgkin lymphoma microenvironment identifies tumor cell survival factors},
   author  = {Shanmugam, Vignesh and Tokcan, Neriman and Chafamo, Daniel and Sullivan, Sean and Borji, Mehdi and others},
@@ -111,7 +111,7 @@
       pubmed: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12715680/',
       code: null,
       keywords: 'glioblastoma phase 1 clinical trial car t egfr il13ra2 intracerebroventricular',
-      summary: 'Completed dose-escalation and dose-exploration phase 1 clinical trial (NCT05168423) in 18 adults with recurrent EGFR-amplified glioblastoma, establishing 2.5 × 10⁷ cells as MTD, reversible neurotoxicity, CSF expansion pharmacokinetics, and radiographic tumor regression in 62% of evaluable patients.',
+      summary: 'Phase 1 trial (NCT05168423) in 18 adults with recurrent EGFR-amplified glioblastoma. We established 2.5 × 10⁷ cells as the maximum tolerated dose, tracked reversible neurotoxicity and CSF CAR T expansion, and saw radiographic tumor shrinkage in 62% of evaluable patients.',
       bibtex: `@article{bagley2025bivalent,
   title   = {Intracerebroventricular bivalent CAR T cells targeting EGFR and IL-13R$\\alpha$2 in recurrent glioblastoma: a phase 1 trial},
   author  = {Bagley, Stephen J and Desai, Arati S and Fraietta, Joseph A and Silverbush, Dana and Chafamo, Daniel and Freeburg, Nelson F and others},
@@ -140,7 +140,7 @@
       pubmed: null,
       code: null,
       keywords: 'tensor decomposition algebra omics multi-omics survey review',
-      summary: 'Mathematical and algorithmic survey of higher-order tensor decompositions for multi-dimensional omics integration, sparse count modeling, identifiability, and scalable inference across single-cell and spatial datasets.',
+      summary: 'Review of tensor decomposition methods for multi-omics data, covering sparse count models, identifiability, and practical scaling across single-cell and spatial studies.',
       bibtex: `@article{khoshnam2025tensor,
   title   = {Tensor-based approaches for omics data analysis: applications, challenges, and future directions},
   author  = {Khoshnam, Amirhamzeh and Chafamo, Daniel and Tokcan, Neriman},
@@ -168,7 +168,7 @@
       pubmed: 'https://pubmed.ncbi.nlm.nih.gov/39369208/',
       code: 'https://github.com/klarman-cell-observatory/scBTF',
       keywords: 'c-ziptf ziptf tensor factorization bayesian zero-inflated poisson scbtf scrna-seq',
-      summary: 'Introduces Zero-Inflated Poisson Tensor Factorization (ZIPTF) and consensus aggregation (C-ZIPTF) for sparse multi-sample, multi-condition single-cell RNA-seq tensors—achieving up to 2.4× higher reconstruction accuracy and recovering stable gene expression programs.',
+      summary: 'Introduces ZIPTF and consensus aggregation (C-ZIPTF) for sparse multi-sample single-cell RNA-seq tensors. Compared with matrix-flattening baselines, it improved reconstruction accuracy by up to 2.4× and recovered more stable gene programs.',
       bibtex: `@article{chafamo2024cziptf,
   title   = {C-ziptf: stable tensor factorization for zero-inflated multi-dimensional genomics data},
   author  = {Chafamo, Daniel and Shanmugam, Vignesh and Tokcan, Neriman},
@@ -196,7 +196,7 @@
       citations: null,
       doi: null, pubmed: null, code: null,
       keywords: 'oral presentation sno neuro-oncology glioblastoma car t csf',
-      summary: 'Oral presentation reporting longitudinal single-cell immune trajectories in cerebrospinal fluid and resected tumor tissue predicting clinical response to bivalent CAR T therapy in recurrent glioblastoma.',
+      summary: 'Oral talk covering serial CSF and tumor single-cell immune patterns that separate responders from non-responders after bivalent CAR T therapy in recurrent glioblastoma.',
       bibtex: `@inproceedings{chafamo2025sno,
   title     = {Immune remodeling in CSF and tumor predicts response to CAR T therapy in glioblastoma},
   author    = {Chafamo, Daniel and Freeburg, Nelson F and Konanur Gopikrishna, Gayathri and others},
@@ -221,7 +221,7 @@
       citations: null,
       doi: null, pubmed: null, code: null,
       keywords: 'postmortem glioblastoma oligodendrocytes spatial single-nucleus',
-      summary: 'Denoised postmortem single-nucleus RNA-seq and Visium HD spatial transcriptomics characterizing CD44+/MHC-I+ tumor-adjacent reactive oligodendrocytes and predicted FGF–FGFR signaling.',
+      summary: 'Single-nucleus RNA-seq and Visium HD spatial data from postmortem glioblastoma brains identifying CD44+/MHC-I+ reactive oligodendrocytes near tumors and candidate FGF-FGFR signaling.',
       bibtex: `@article{peng2026oligodendrocytes,
   title   = {Comprehensive whole-brain histopathological and single-cell analysis on postmortem glioblastoma cases reveals spatially dependent reactive oligodendrocytes},
   author  = {Peng, Jacqueline J and others and Chafamo, Daniel and others},
@@ -245,7 +245,7 @@
       citations: 4,
       doi: null, pubmed: null, code: null,
       keywords: 'asco jco phase 1 clinical trial car t glioblastoma',
-      summary: 'ASCO 2025 clinical abstract summarizing phase 1 safety, dose exploration, and preliminary radiographic activity in recurrent glioblastoma.',
+      summary: 'ASCO 2025 abstract reporting phase 1 safety, dosing, and early radiographic responses for intracerebroventricular bivalent CAR T cells in recurrent glioblastoma.',
       bibtex: `@article{bagley2025jco,
   title   = {A phase 1 study of intracerebroventricular delivery of bivalent CAR T-cells targeting EGFR and IL-13R$\\alpha$2 in patients with recurrent glioblastoma},
   author  = {Bagley, Stephen J and others and Chafamo, Daniel and others},
@@ -272,7 +272,7 @@
       doi: null, pubmed: null,
       code: 'https://github.com/klarman-cell-observatory/scBTF',
       keywords: 'siam algebraic geometry tensor factorization c-ziptf',
-      summary: 'Minisymposium presentation on Bayesian zero-inflated Poisson tensor decomposition and consensus factor aggregation.',
+      summary: 'Minisymposium talk on zero-inflated Poisson tensor factorization and consensus factor aggregation for single-cell data.',
       bibtex: `@inproceedings{tokcan2025siam,
   title     = {C-ZIPTF: Stable tensor factorization for zero-inflated multidimensional genomics data},
   author    = {Tokcan, Neriman and Chafamo, Daniel and Shanmugam, Vignesh},
@@ -296,7 +296,7 @@
       citations: null,
       doi: null, pubmed: null, code: null,
       keywords: 'cytotherapy longitudinal car t glioblastoma immune',
-      summary: 'Longitudinal single-cell characterization of tumor adaptation and immune evolution following intracranial CAR T infusion.',
+      summary: 'Serial single-cell analysis of tumor and immune shifts after intracranial CAR T infusion in recurrent glioblastoma.',
       bibtex: `@article{freeburg2025cytotherapy,
   title   = {Longitudinal evolution of the tumor and immune system after intracranial CAR T-cell therapy in recurrent glioblastoma},
   author  = {Freeburg, Nelson F and Chafamo, Daniel and others},
@@ -322,7 +322,7 @@
       citations: null,
       doi: null, pubmed: null, code: null,
       keywords: 'gastroenterology pancreatic cystic neoplasms hereditary',
-      summary: 'Clinical cohort study examining progression of pancreatic cystic neoplasms in hereditary high-risk PDAC mutation carriers.',
+      summary: 'Clinical cohort study following pancreatic cystic neoplasm progression in patients with hereditary high-risk pancreatic cancer mutations.',
       bibtex: `@article{goebel2025gastro,
   title   = {Progression of pancreatic cystic neoplasms in patients with a hereditary high-risk mutation associated with pancreatic adenocarcinoma},
   author  = {Goebel, A M and Panchal, S and Chafamo, Daniel and others},
@@ -348,7 +348,7 @@
       citations: null,
       doi: null, pubmed: null, code: null,
       keywords: 'blood ash hodgkin lymphoma spatial niche',
-      summary: 'American Society of Hematology (ASH) abstract describing spatial transcriptomic mapping of the protumorigenic cellular niche in classic Hodgkin lymphoma.',
+      summary: 'ASH abstract presenting early spatial transcriptomic mapping of the tumor neighborhood in classic Hodgkin lymphoma.',
       bibtex: `@article{shanmugam2023blood,
   title   = {Genome-scale high-resolution spatial mapping of the protumorigenic cellular niche in classic Hodgkin lymphoma},
   author  = {Shanmugam, Vignesh and Tokcan, Neriman and Chafamo, Daniel and others},
@@ -679,21 +679,21 @@
   const CHESS_PUZZLES = [
     {
       name: 'Back-Rank Mate',
-      hint: 'Black’s king has no luft—send the rook all the way down the open file.',
+      hint: 'Black’s king has no escape square. Send the rook all the way down the open file.',
       from: 'd1',
       to: 'd8',
       pieces: { g8: 'bk', f7: 'bp', g7: 'bp', h7: 'bp', g1: 'wk', d1: 'wr', f2: 'wp', g2: 'wp', h2: 'wp' }
     },
     {
       name: 'Battery on the Long Diagonal',
-      hint: 'The b2 bishop guards g7—bring the queen right next to the black king.',
+      hint: 'The b2 bishop protects g7, so the queen can step right in front of the black king.',
       from: 'h6',
       to: 'g7',
       pieces: { g8: 'bk', f8: 'br', f7: 'bp', h7: 'bp', g1: 'wk', h6: 'wq', b2: 'wb', f2: 'wp', g2: 'wp', h2: 'wp' }
     },
     {
       name: 'Philidor’s Smothered Mate',
-      hint: 'Black’s own rook and pawns trap the king on h8—find the knight jump.',
+      hint: 'Black’s own rook and pawns box the king in on h8. Look for the knight jump.',
       from: 'g5',
       to: 'f7',
       pieces: { h8: 'bk', g8: 'br', g7: 'bp', h7: 'bp', g1: 'wk', g5: 'wn', f2: 'wp', g2: 'wp', h2: 'wp' }
@@ -710,7 +710,7 @@
   let puzzleIdx = 0;
   let chessSelected = null;
   let chessSolved = false;
-  let chessMessage = 'White to move · Mate in 1. Click a white piece, then its destination square.';
+  let chessMessage = 'White to move. Mate in 1. Click a white piece, then its destination square.';
   let wrongSq = null;
 
   function setEgg(egg) {
@@ -731,7 +731,7 @@
     chessSelected = null;
     chessSolved = false;
     wrongSq = null;
-    chessMessage = 'White to move · Mate in 1. Click a white piece, then its destination square.';
+    chessMessage = 'White to move. Mate in 1. Click a white piece, then its destination square.';
     renderEgg();
   }
 
@@ -745,11 +745,11 @@
           <button type="button" class="egg-close" data-egg-close aria-label="Close">✕</button>
         </div>
         <ol class="novel-list">
-          <li class="novel-item"><span class="novel-num">01</span><div><span class="novel-name">Gilead</span><span class="novel-author">— Marilynne Robinson</span></div></li>
-          <li class="novel-item"><span class="novel-num">02</span><div><span class="novel-name">The Brothers Karamazov</span><span class="novel-author">— Fyodor Dostoevsky</span></div></li>
-          <li class="novel-item"><span class="novel-num">03</span><div><span class="novel-name">Beloved</span><span class="novel-author">— Toni Morrison</span></div></li>
+          <li class="novel-item"><span class="novel-num">01</span><div><span class="novel-name">Gilead</span><span class="novel-author">by Marilynne Robinson</span></div></li>
+          <li class="novel-item"><span class="novel-num">02</span><div><span class="novel-name">The Brothers Karamazov</span><span class="novel-author">by Fyodor Dostoevsky</span></div></li>
+          <li class="novel-item"><span class="novel-num">03</span><div><span class="novel-name">Beloved</span><span class="novel-author">by Toni Morrison</span></div></li>
         </ol>
-        <p class="egg-note">Always looking for the next great novel—send recommendations.</p>
+        <p class="egg-note">Always happy to get a good book recommendation.</p>
       `;
       return;
     }
@@ -757,24 +757,24 @@
     if (activeEgg === 'baking') {
       eggDrawerEl.innerHTML = `
         <div class="egg-header">
-          <span class="egg-title">Kitchen Lab Protocols</span>
+          <span class="egg-title">Baking Notes</span>
           <button type="button" class="egg-close" data-egg-close aria-label="Close">✕</button>
         </div>
         <div class="bake-list">
           <div class="bake-row">
             <div class="bake-name">Cream Puffs (Choux au Craquelin)</div>
-            <p class="bake-proto"><strong>Critical step:</strong> Dry the pâte à choux on the stove until a thin film coats the pan, and never open the oven door during the first 25 minutes.</p>
+            <p class="bake-proto">Cook the choux dough on the stove until a thin film sticks to the pan, and keep the oven door shut for the first 25 minutes.</p>
           </div>
           <div class="bake-row">
             <div class="bake-name">Baklava</div>
-            <p class="bake-proto"><strong>Critical step:</strong> Brush each phyllo sheet paper-thin with clarified butter, then pour cooled honey-citrus syrup over the hot tray straight from the oven.</p>
+            <p class="bake-proto">Brush each sheet of phyllo lightly with clarified butter, then pour cool honey-citrus syrup over the tray right out of the oven.</p>
           </div>
           <div class="bake-row">
             <div class="bake-name">Tiramisu</div>
-            <p class="bake-proto"><strong>Critical step:</strong> Quick one-second espresso dip per ladyfinger (no soaking) layered under airy mascarpone cream, then an overnight cold set before cocoa dusting.</p>
+            <p class="bake-proto">Dip each ladyfinger in espresso for about a second so it does not turn soggy, layer with mascarpone cream, and chill overnight before adding cocoa.</p>
           </div>
         </div>
-        <p class="egg-note">Always happy to swap pastry recipes or troubleshoot choux hydration.</p>
+        <p class="egg-note">Happy to swap recipes anytime.</p>
       `;
       return;
     }
@@ -860,7 +860,7 @@
         }
       } else if (sq === chessSelected) {
         chessSelected = null;
-        chessMessage = 'White to move · Mate in 1.';
+        chessMessage = 'White to move. Mate in 1.';
         renderEgg();
       } else if (piece && piece.startsWith('w')) {
         chessSelected = sq;
@@ -869,12 +869,12 @@
       } else if (chessSelected === puz.from && sq === puz.to) {
         chessSolved = true;
         chessSelected = null;
-        chessMessage = `Checkmate (${puz.from} → ${puz.to}#)! Clearly we should play a game — email me.`;
+        chessMessage = `Checkmate (${puz.from} to ${puz.to}#). Send me an email if you want to play a game.`;
         renderEgg();
       } else {
         wrongSq = sq;
         chessSelected = null;
-        chessMessage = 'Not mate in 1—try another square (or tap Hint).';
+        chessMessage = 'Not mate in 1. Try another square, or click Hint.';
         renderEgg();
       }
     }
