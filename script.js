@@ -785,10 +785,55 @@
     }
   ];
 
-  const PIECE_GLYPH = {
-    wk: '♔', wq: '♕', wr: '♖', wb: '♗', wn: '♘', wp: '♙',
-    bk: '♚', bq: '♛', br: '♜', bb: '♝', bn: '♞', bp: '♟'
-  };
+  function renderChessPieceSvg(code) {
+    const isWhite = code.startsWith('w');
+    const type = code[1];
+    const fill = isWhite ? '#ffffff' : '#111111';
+    const stroke = '#111111';
+    const detail = isWhite ? '#111111' : '#ffffff';
+
+    const shapes = {
+      k: `<g fill="${fill}" stroke="${stroke}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22.5 11.63V6M20 8h5" fill="none"/>
+            <path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/>
+            <path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/>
+            <path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" fill="none" stroke="${detail}" stroke-width="1.35"/>
+          </g>`,
+      q: `<g fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="12" r="2.1"/>
+            <circle cx="14" cy="9" r="2.1"/>
+            <circle cx="22.5" cy="8" r="2.1"/>
+            <circle cx="31" cy="9" r="2.1"/>
+            <circle cx="39" cy="12" r="2.1"/>
+            <path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/>
+            <path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/>
+            <path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" stroke="${detail}" stroke-width="1.3"/>
+          </g>`,
+      r: `<g fill="${fill}" stroke="${stroke}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/>
+            <path d="M34 14l-3 3H14l-3-3"/>
+            <path d="M31 17v12.5H14V17"/>
+            <path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/>
+            <path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="${detail}" stroke-width="1.2"/>
+          </g>`,
+      b: `<g fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.35.49-2.32.47-3-.5 1.35-1.46 3-2 3-2z"/>
+            <path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/>
+            <circle cx="22.5" cy="8" r="2.4"/>
+            <path d="M17.5 26h10M15 30h15M22.5 15.5v5M20 18h5" fill="none" stroke="${detail}" stroke-width="1.4"/>
+          </g>`,
+      n: `<g fill="${fill}" stroke="${stroke}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/>
+            <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/>
+            <circle cx="9.5" cy="25.5" r="0.7" fill="${detail}" stroke="${detail}"/>
+            <circle cx="15" cy="15.5" r="1" fill="${detail}" stroke="${detail}"/>
+            ${isWhite ? '' : '<path d="M24.55 10.4l-.45 1.45.5.15c3.15 1 5.65 2.49 7.9 6.75S35.75 29.06 35.25 39l-.05.5h2.25l.05-.5c.5-10.06-.88-16.85-3.25-21.34-2.37-4.49-5.79-6.64-9.19-7.16l-.51-.1z" fill="#ffffff" stroke="none" opacity="0.25"/>'}
+          </g>`,
+      p: `<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="${fill}" stroke="${stroke}" stroke-width="1.65" stroke-linecap="round"/>`
+    };
+    return `<svg class="chess-piece" viewBox="0 0 45 45" aria-hidden="true">${shapes[type] || ''}</svg>`;
+  }
+
   const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
   let activeEgg = null;
@@ -800,6 +845,7 @@
   let chessWaiting = false;
   let chessTimer = null;
   let chessLastMove = [];
+  let chessMovesPlayed = [];
   let chessMessage = CHESS_CLASSICS[0].prompt;
   let wrongSq = null;
 
@@ -834,6 +880,7 @@
     chessSelected = null;
     chessSolved = false;
     chessLastMove = [];
+    chessMovesPlayed = [];
     wrongSq = null;
     chessMessage = classic.prompt;
     renderEgg();
@@ -845,28 +892,43 @@
     if (activeEgg === 'novels') {
       eggDrawerEl.innerHTML = `
         <div class="egg-header">
-          <span class="egg-title">Bookshelf · Three Favorites</span>
-          <button type="button" class="egg-close" data-egg-close aria-label="Close">✕</button>
+          <div class="egg-header-left">
+            <span class="egg-title">Bookshelf</span>
+            <span class="egg-subtitle">· Three Favorites</span>
+          </div>
+          <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
         </div>
         <ol class="novel-list">
           <li class="novel-item">
-            <span class="novel-num">01</span>
+            <span class="novel-num">I.</span>
             <div>
-              <div><span class="novel-name">Gilead</span><span class="novel-author">by Marilynne Robinson</span></div>
+              <div class="novel-head">
+                <span class="novel-name">Gilead</span>
+                <span class="novel-author">Marilynne Robinson</span>
+                <span class="novel-year">· 2004</span>
+              </div>
               <blockquote class="novel-quote">“There are a thousand thousand reasons to live this life, every one of them sufficient.”</blockquote>
             </div>
           </li>
           <li class="novel-item">
-            <span class="novel-num">02</span>
+            <span class="novel-num">II.</span>
             <div>
-              <div><span class="novel-name">The Brothers Karamazov</span><span class="novel-author">by Fyodor Dostoevsky</span></div>
+              <div class="novel-head">
+                <span class="novel-name">The Brothers Karamazov</span>
+                <span class="novel-author">Fyodor Dostoevsky</span>
+                <span class="novel-year">· 1880</span>
+              </div>
               <blockquote class="novel-quote">“Though I may not believe in the order of the universe, yet I love the sticky little leaves as they open in spring.”</blockquote>
             </div>
           </li>
           <li class="novel-item">
-            <span class="novel-num">03</span>
+            <span class="novel-num">III.</span>
             <div>
-              <div><span class="novel-name">Beloved</span><span class="novel-author">by Toni Morrison</span></div>
+              <div class="novel-head">
+                <span class="novel-name">Beloved</span>
+                <span class="novel-author">Toni Morrison</span>
+                <span class="novel-year">· 1987</span>
+              </div>
               <blockquote class="novel-quote">“You your best thing, Sethe. You are.”</blockquote>
             </div>
           </li>
@@ -882,34 +944,58 @@
       const fileIdxs = classic.side === 'w' ? [0, 1, 2, 3, 4, 5, 6, 7] : [7, 6, 5, 4, 3, 2, 1, 0];
 
       let squaresHtml = '';
-      for (const rank of ranks) {
-        for (const f of fileIdxs) {
+      ranks.forEach((rank, rIdx) => {
+        fileIdxs.forEach((f, cIdx) => {
           const sq = `${FILES[f]}${rank}`;
           const isLight = (rank + f) % 2 === 0;
           const piece = chessBoard[sq] || '';
           const classes = ['chess-sq', isLight ? 'light' : 'dark'];
-          if (piece) classes.push(piece.startsWith('w') ? 'white-piece' : 'black-piece');
           if (chessLastMove.includes(sq) && !chessSolved) classes.push('last-move');
           if (chessSelected === sq) classes.push('selected');
           if (chessSolved && chessLastMove.includes(sq)) classes.push('solved');
           if (wrongSq === sq) classes.push('wrong');
-          squaresHtml += `<button type="button" class="${classes.join(' ')}" data-sq="${sq}" aria-label="${sq}${piece ? ' ' + piece : ''}">${piece ? PIECE_GLYPH[piece] : ''}</button>`;
-        }
-      }
+          const rankLabel = cIdx === 0 ? `<span class="chess-coord chess-coord-rank">${rank}</span>` : '';
+          const fileLabel = rIdx === 7 ? `<span class="chess-coord chess-coord-file">${FILES[f]}</span>` : '';
+          squaresHtml += `<button type="button" class="${classes.join(' ')}" data-sq="${sq}" aria-label="${sq}${piece ? ' ' + piece : ''}">${rankLabel}${fileLabel}${piece ? renderChessPieceSvg(piece) : ''}</button>`;
+        });
+      });
+
+      const tabsHtml = CHESS_CLASSICS.map((c, idx) => `
+        <button type="button" class="chess-tab ${idx === classicIdx ? 'active' : ''}" data-chess-jump="${idx}" aria-label="Load ${c.name}" aria-pressed="${idx === classicIdx}">0${idx + 1}</button>
+      `).join('');
+
+      const turnBadge = chessSolved
+        ? `<span class="chess-turn-pill solved">Completed</span>`
+        : `<span class="chess-turn-pill"><span class="chess-turn-swatch ${classic.side === 'b' ? 'black' : ''}"></span>${classic.side === 'w' ? 'White to move' : 'Black to move'}</span>`;
+
+      const movesLogHtml = chessMovesPlayed.length
+        ? `<p class="chess-moves-log">${chessMovesPlayed.join('  ')}</p>`
+        : '';
 
       eggDrawerEl.innerHTML = `
         <div class="egg-header">
-          <span class="egg-title">Chess History · ${classicIdx + 1} / ${CHESS_CLASSICS.length}</span>
-          <button type="button" class="egg-close" data-egg-close aria-label="Close">✕</button>
+          <div class="egg-header-left">
+            <span class="egg-title">Chess History</span>
+          </div>
+          <div class="egg-header-right">
+            <div class="chess-tabs" role="group" aria-label="Select classic game">${tabsHtml}</div>
+            <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
+          </div>
         </div>
         <div class="chess-wrap">
-          <div class="chess-board" role="grid" aria-label="Classic chess position board">${squaresHtml}</div>
+          <div class="chess-board-frame">
+            <div class="chess-board" role="grid" aria-label="Classic chess position board">${squaresHtml}</div>
+          </div>
           <div class="chess-side">
-            <div>
-              <h3 class="chess-puzzle-name">${classic.name}</h3>
-              <p class="chess-meta">${classic.meta}</p>
+            <div class="chess-side-top">
+              ${turnBadge}
+              <div>
+                <h3 class="chess-puzzle-name">${classic.name}</h3>
+                <p class="chess-meta">${classic.meta}</p>
+              </div>
+              ${movesLogHtml}
+              <p class="chess-status ${chessSolved ? 'solved' : ''}">${chessMessage}</p>
             </div>
-            <p class="chess-status ${chessSolved ? 'solved' : ''}">${chessMessage}</p>
             <div class="chess-controls">
               <button type="button" class="rail-btn" data-chess-hint>Hint</button>
               <button type="button" class="rail-btn" data-chess-reset>Reset</button>
@@ -928,6 +1014,11 @@
   eggDrawerEl?.addEventListener('click', (e) => {
     if (e.target.closest('[data-egg-close]')) {
       setEgg(null);
+      return;
+    }
+    const jumpBtn = e.target.closest('[data-chess-jump]');
+    if (jumpBtn) {
+      resetChess(Number(jumpBtn.dataset.chessJump));
       return;
     }
     if (e.target.closest('[data-chess-hint]')) {
@@ -973,6 +1064,7 @@
         chessBoard[step.to] = chessBoard[step.from];
         delete chessBoard[step.from];
         chessLastMove = [step.from, step.to];
+        chessMovesPlayed.push(step.san);
         chessSelected = null;
 
         if (chessStep === classic.steps.length - 1) {
@@ -988,6 +1080,7 @@
               chessBoard[step.reply.to] = chessBoard[step.reply.from];
               delete chessBoard[step.reply.from];
               chessLastMove = [step.reply.from, step.reply.to];
+              chessMovesPlayed.push(step.reply.san);
             }
             chessStep += 1;
             chessWaiting = false;
