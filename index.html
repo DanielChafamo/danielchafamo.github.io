@@ -26,7 +26,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
   <script>
     try {
       if (localStorage.getItem('dc-theme') === 'dark') {
@@ -58,8 +58,7 @@
     "sameAs": [
       "https://scholar.google.com/citations?user=53oiwGEAAAAJ&hl=en",
       "https://www.linkedin.com/in/daniel-chafamo/",
-      "https://orcid.org/0009-0001-8877-5913",
-      "https://github.com/DanielChafamo"
+      "https://orcid.org/0009-0001-8877-5913"
     ]
   }
   </script>
@@ -148,6 +147,13 @@
           <section class="editorial-section" id="biography" aria-labelledby="main-title">
             <p class="hero-kicker">Perelman School of Medicine · University of Pennsylvania</p>
             <h1 class="hero-name" id="main-title" style="margin-bottom:22px;">Daniel Chafamo</h1>
+            <div class="mobile-profiles" aria-label="External profiles">
+              <a href="https://scholar.google.com/citations?user=53oiwGEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.linkedin.com/in/daniel-chafamo/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://orcid.org/0009-0001-8877-5913" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+            </div>
 
             <div class="prose">
               <p>
@@ -202,7 +208,7 @@
             <h2 class="section-label" id="research-heading" style="margin-bottom:20px;">03 / Research Focus</h2>
 
             <div class="research-tracks">
-              <article class="track-item" data-track-card="cart">
+              <article class="track-item" id="track-cart" data-track-card="cart">
                 <div class="track-head">
                   <h3 class="track-title">I. Tumor-Immune Remodeling in Cancer Immunotherapy</h3>
                   <span class="track-venues">Cell 2026 · Nat Med 2025</span>
@@ -219,7 +225,7 @@
                 <div class="track-drawer" id="track-drawer-cart" hidden></div>
               </article>
 
-              <article class="track-item" data-track-card="tensor">
+              <article class="track-item" id="track-tensor" data-track-card="tensor">
                 <div class="track-head">
                   <h3 class="track-title">II. Statistical &amp; Tensor Methods for Genomics</h3>
                   <span class="track-venues">BMC Bioinf 2024 · La Mat 2025</span>
@@ -236,7 +242,7 @@
                 <div class="track-drawer" id="track-drawer-tensor" hidden></div>
               </article>
 
-              <article class="track-item" data-track-card="spatial">
+              <article class="track-item" id="track-spatial" data-track-card="spatial">
                 <div class="track-head">
                   <h3 class="track-title">III. Spatial Microenvironments &amp; Population Immune Genetics</h3>
                   <span class="track-venues">Nature 2026 · Nat Comm 2026</span>
@@ -288,6 +294,6 @@
     </main>
   </div>
 
-  <script src="script.js?v=24"></script>
+  <script src="script.js?v=25"></script>
 </body>
 </html>

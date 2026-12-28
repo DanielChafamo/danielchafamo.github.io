@@ -1128,6 +1128,7 @@
                 <button type="button" class="pub-action ${bibOpen ? 'active' : ''}" data-toggle-bib="${p.id}">
                   ${bibOpen ? '− BibTeX' : '+ BibTeX'}
                 </button>
+                <button type="button" class="pub-action" data-copy-link="${p.id}">Copy link</button>
                 ${p.doi ? `<a class="pub-action-link" href="${p.doi}" target="_blank" rel="noopener noreferrer">DOI ↗</a>` : ''}
                 ${p.pubmed ? `<a class="pub-action-link" href="${p.pubmed}" target="_blank" rel="noopener noreferrer">PubMed / PMC ↗</a>` : ''}
                 ${p.code ? `<a class="pub-action-link" href="${p.code}" target="_blank" rel="noopener noreferrer">Code (scBTF) ↗</a>` : ''}
@@ -1178,6 +1179,32 @@
       const key = `bib:${bibBtn.dataset.toggleBib}`;
       openDrawers.has(key) ? openDrawers.delete(key) : openDrawers.set(key, true);
       renderPublications();
+      return;
+    }
+
+    const linkBtn = e.target.closest('[data-copy-link]');
+    if (linkBtn) {
+      const id = linkBtn.dataset.copyLink;
+      if (!PUBLICATIONS.some((p) => p.id === id)) return;
+      const hash = `#pub-${id}`;
+      const base = window.location.origin && window.location.origin !== 'null'
+        ? `${window.location.origin}${window.location.pathname}`
+        : 'https://danielchafamo.github.io/';
+      const fullUrl = `${base}${hash}`;
+      try { history.replaceState(null, '', hash); } catch (_) {}
+      const done = () => {
+        linkBtn.textContent = 'Link copied ✓';
+        setTimeout(() => { linkBtn.textContent = 'Copy link'; }, 1600);
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(done).catch(() => {
+          fallbackCopy(fullUrl);
+          done();
+        });
+      } else {
+        fallbackCopy(fullUrl);
+        done();
+      }
       return;
     }
 
@@ -2116,4 +2143,45 @@
 
   updateCounts();
   renderPublications();
+
+  function applyHashDeepLink() {
+    let raw = '';
+    try {
+      raw = decodeURIComponent(window.location.hash || '').replace(/^#/, '');
+    } catch (_) {
+      raw = (window.location.hash || '').replace(/^#/, '');
+    }
+    if (!raw) return;
+
+    if (raw.startsWith('pub-')) {
+      const pubId = raw.slice(4);
+      if (!pubById.has(pubId)) return;
+      if (activeFilter !== 'all' || query) {
+        activeFilter = 'all';
+        query = '';
+        if (searchEl) searchEl.value = '';
+        filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+      }
+      openDrawers.set(`row:${pubId}`, true);
+      renderPublications();
+      requestAnimationFrame(() => {
+        document.getElementById(`pub-${pubId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      return;
+    }
+
+    if (raw.startsWith('track-')) {
+      const trackKey = raw.slice(6);
+      if (!RESEARCH_TRACKS[trackKey]) return;
+      if (!openTracks.has(trackKey)) {
+        toggleTrack(trackKey);
+      }
+      requestAnimationFrame(() => {
+        document.getElementById(`track-${trackKey}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  applyHashDeepLink();
+  window.addEventListener('hashchange', applyHashDeepLink);
 })();
