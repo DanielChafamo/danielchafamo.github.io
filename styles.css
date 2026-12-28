@@ -472,7 +472,9 @@ input:focus-visible {
 
 .rail-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: max-content auto;
+  justify-content: space-between;
+  align-items: center;
   gap: var(--space-2) var(--space-3);
   list-style: none;
   margin: 0;
@@ -481,11 +483,12 @@ input:focus-visible {
 
 .rail-links a {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--ink-primary);
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  white-space: nowrap;
 }
 
 .rail-links a:hover {
