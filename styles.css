@@ -1362,14 +1362,23 @@ input:focus-visible {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .novel-item {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr);
   gap: 8px;
-  padding: 4px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule-soft);
   align-items: baseline;
+}
+
+.novel-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
 .novel-num {
@@ -1389,6 +1398,16 @@ input:focus-visible {
   font-size: 0.84rem;
   color: var(--ink-secondary);
   margin-left: 6px;
+}
+
+.novel-quote {
+  margin: 6px 0 0;
+  padding-left: 11px;
+  border-left: 1.5px solid var(--rule);
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
 .egg-note {

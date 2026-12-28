@@ -745,9 +745,27 @@
           <button type="button" class="egg-close" data-egg-close aria-label="Close">✕</button>
         </div>
         <ol class="novel-list">
-          <li class="novel-item"><span class="novel-num">01</span><div><span class="novel-name">Gilead</span><span class="novel-author">by Marilynne Robinson</span></div></li>
-          <li class="novel-item"><span class="novel-num">02</span><div><span class="novel-name">The Brothers Karamazov</span><span class="novel-author">by Fyodor Dostoevsky</span></div></li>
-          <li class="novel-item"><span class="novel-num">03</span><div><span class="novel-name">Beloved</span><span class="novel-author">by Toni Morrison</span></div></li>
+          <li class="novel-item">
+            <span class="novel-num">01</span>
+            <div>
+              <div><span class="novel-name">Gilead</span><span class="novel-author">by Marilynne Robinson</span></div>
+              <blockquote class="novel-quote">“There are a thousand thousand reasons to live this life, every one of them sufficient.”</blockquote>
+            </div>
+          </li>
+          <li class="novel-item">
+            <span class="novel-num">02</span>
+            <div>
+              <div><span class="novel-name">The Brothers Karamazov</span><span class="novel-author">by Fyodor Dostoevsky</span></div>
+              <blockquote class="novel-quote">“Though I may not believe in the order of the universe, yet I love the sticky little leaves as they open in spring.”</blockquote>
+            </div>
+          </li>
+          <li class="novel-item">
+            <span class="novel-num">03</span>
+            <div>
+              <div><span class="novel-name">Beloved</span><span class="novel-author">by Toni Morrison</span></div>
+              <blockquote class="novel-quote">“You your best thing, Sethe. You are.”</blockquote>
+            </div>
+          </li>
         </ol>
         <p class="egg-note">Always happy to get a good book recommendation.</p>
       `;
