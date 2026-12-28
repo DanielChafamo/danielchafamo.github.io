@@ -664,12 +664,17 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   border: 1px solid var(--rule-soft);
   border-left: 2px solid var(--ink-primary);
   border-radius: 0 6px 6px 0;
-  transition: border-color var(--ease);
+  cursor: pointer;
+  transition: border-color var(--ease), background-color var(--ease);
 }
 
 .track-item:hover {
   border-color: var(--rule);
   border-left-width: 2px;
+}
+
+.track-item:hover .track-toggle-btn {
+  color: var(--ink-primary);
 }
 
 .track-head {
@@ -749,6 +754,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   margin-top: 14px;
   padding-top: 15px;
   border-top: 1px solid var(--rule-soft);
+  cursor: default;
   animation: eggFade 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 

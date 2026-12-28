@@ -996,34 +996,47 @@
     `;
   }
 
-  document.querySelectorAll('[data-track-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.trackToggle;
-      const card = btn.closest('.track-item');
-      const drawer = document.getElementById(`track-drawer-${key}`);
-      if (!drawer) return;
+  function toggleTrack(key) {
+    const card = document.querySelector(`.track-item[data-track-card="${key}"]`);
+    const btn = document.querySelector(`[data-track-toggle="${key}"]`);
+    const drawer = document.getElementById(`track-drawer-${key}`);
+    if (!drawer || !btn) return;
 
-      const isOpen = openTracks.has(key);
-      if (isOpen) {
-        openTracks.delete(key);
-        drawer.hidden = true;
-        card?.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        const lbl = btn.querySelector('.track-toggle-label');
-        const glyph = btn.querySelector('.track-toggle-glyph');
-        if (lbl) lbl.textContent = 'Graphical abstract & papers';
-        if (glyph) glyph.textContent = '+';
-      } else {
-        openTracks.add(key);
-        if (!drawer.innerHTML) renderTrackDrawer(key);
-        drawer.hidden = false;
-        card?.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-        const lbl = btn.querySelector('.track-toggle-label');
-        const glyph = btn.querySelector('.track-toggle-glyph');
-        if (lbl) lbl.textContent = 'Hide details';
-        if (glyph) glyph.textContent = '−';
-      }
+    const isOpen = openTracks.has(key);
+    if (isOpen) {
+      openTracks.delete(key);
+      drawer.hidden = true;
+      card?.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      const lbl = btn.querySelector('.track-toggle-label');
+      const glyph = btn.querySelector('.track-toggle-glyph');
+      if (lbl) lbl.textContent = 'Graphical abstract & papers';
+      if (glyph) glyph.textContent = '+';
+    } else {
+      openTracks.add(key);
+      if (!drawer.innerHTML) renderTrackDrawer(key);
+      drawer.hidden = false;
+      card?.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      const lbl = btn.querySelector('.track-toggle-label');
+      const glyph = btn.querySelector('.track-toggle-glyph');
+      if (lbl) lbl.textContent = 'Hide details';
+      if (glyph) glyph.textContent = '−';
+    }
+  }
+
+  document.querySelectorAll('[data-track-toggle]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleTrack(btn.dataset.trackToggle);
+    });
+  });
+
+  document.querySelectorAll('.track-item[data-track-card]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.track-drawer, a, button')) return;
+      if (window.getSelection && window.getSelection().toString().trim()) return;
+      toggleTrack(card.dataset.trackCard);
     });
   });
 
