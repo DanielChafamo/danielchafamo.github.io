@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 
   <script type="application/ld+json">
   {
@@ -35,23 +35,14 @@
   <!-- Compact Sticky Header on Mobile & Tablet -->
   <header class="mobile-header">
     <div class="mobile-bar-top">
-      <a href="#biography" class="mobile-brand" data-page-target="overview">Daniel Chafamo</a>
+      <a href="#biography" class="mobile-brand">Daniel Chafamo</a>
       <a href="mailto:chafamodaniel@gmail.com" class="mono" style="font-size:0.78rem;">Email ↗</a>
     </div>
-    <nav class="mobile-nav-strip" id="mobile-nav-overview" aria-label="Overview sections">
+    <nav class="mobile-nav-strip" id="mobile-nav-overview" aria-label="Site sections">
       <a href="#biography" class="active">01 Bio</a>
       <a href="#milestones">02 Milestones</a>
       <a href="#research">03 Research</a>
       <a href="#publications">04 Scholarship</a>
-      <a href="#cv" data-page-target="cv" class="mono">CV →</a>
-    </nav>
-    <nav class="mobile-nav-strip" id="mobile-nav-cv" aria-label="CV sections" style="display:none;">
-      <a href="#biography" data-page-target="overview" class="mono">← Overview</a>
-      <a href="#cv-education" class="active">01 Education</a>
-      <a href="#cv-experience">02 Experience</a>
-      <a href="#cv-honors">03 Honors</a>
-      <a href="#cv-service">04 Service</a>
-      <a href="#cv-teaching">05 Teaching</a>
     </nav>
   </header>
 
@@ -69,27 +60,14 @@
           </div>
         </div>
 
-        <!-- Contextual Section Index: Overview -->
-        <nav id="rail-nav-overview" aria-label="Overview sections">
+        <!-- Section Index -->
+        <nav id="rail-nav-overview" aria-label="Site sections">
           <ul class="rail-nav">
             <li><a href="#biography" class="active"><span class="nav-num">01</span> Biography</a></li>
             <li><a href="#milestones"><span class="nav-num">02</span> Milestones</a></li>
             <li><a href="#research"><span class="nav-num">03</span> Research Focus</a></li>
             <li><a href="#publications"><span class="nav-num">04</span> Scholarship</a></li>
           </ul>
-          <button type="button" class="rail-cross-link" data-page-target="cv">Curriculum Vitae →</button>
-        </nav>
-
-        <!-- Contextual Section Index: CV -->
-        <nav id="rail-nav-cv" aria-label="CV sections" style="display:none;">
-          <ul class="rail-nav">
-            <li><a href="#cv-education" class="active"><span class="nav-num">01</span> Education</a></li>
-            <li><a href="#cv-experience"><span class="nav-num">02</span> Experience</a></li>
-            <li><a href="#cv-honors"><span class="nav-num">03</span> Honors</a></li>
-            <li><a href="#cv-service"><span class="nav-num">04</span> Service &amp; Leadership</a></li>
-            <li><a href="#cv-teaching"><span class="nav-num">05</span> Teaching</a></li>
-          </ul>
-          <button type="button" class="rail-cross-link" data-page-target="overview">← Back to Overview</button>
         </nav>
       </div>
 
@@ -235,146 +213,7 @@
 
             <div class="pub-footnote">
               <span>* Denotes equal contribution. Citations from Google Scholar (Dec 2026).</span>
-              <button type="button" class="rail-cross-link" style="margin-top:0;" data-page-target="cv">View full Curriculum Vitae →</button>
             </div>
-          </section>
-        </div>
-
-        <!-- ==============================================================
-             PAGE 2: DEDICATED CV PAGE
-             ============================================================== -->
-        <div class="page-panel" id="page-cv">
-          <div class="cv-page-head">
-            <div>
-              <p class="hero-kicker" style="margin-bottom:6px;">Daniel Chafamo · Perelman School of Medicine</p>
-              <h2 class="hero-name" style="margin:0;font-size:clamp(1.9rem, 3.2vw, 2.5rem);">Curriculum Vitae</h2>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="assets/Daniel_Chafamo_CV.docx" download class="rail-btn">Download (.docx)</a>
-              <button type="button" class="rail-btn" id="print-cv-btn">Print</button>
-            </div>
-          </div>
-
-          <!-- 01 · Education -->
-          <section class="editorial-section" id="cv-education" aria-labelledby="cv-edu-heading">
-            <h3 class="section-label" id="cv-edu-heading" style="margin-bottom:20px;">01 / Education</h3>
-            <div class="edu-grid" style="margin-bottom:0;">
-              <article class="edu-panel">
-                <p class="edu-years">2023 – Present · Philadelphia, PA</p>
-                <h4 class="edu-degree">MD Candidate</h4>
-                <p class="edu-inst">Perelman School of Medicine, UPenn</p>
-                <p class="edu-distinctions">Twenty-First Century Scholar · Gold Humanism Honor Society</p>
-              </article>
-              <article class="edu-panel">
-                <p class="edu-years">2015 – 2019 · Cambridge, MA</p>
-                <h4 class="edu-degree">B.A., Computer Science</h4>
-                <p class="edu-inst">Harvard University · GPA 3.93 / 4.00</p>
-                <p class="edu-distinctions">Phi Beta Kappa · John Harvard &amp; Harvard College Scholar · Detur Prize</p>
-              </article>
-            </div>
-          </section>
-
-          <!-- 02 · Experience -->
-          <section class="editorial-section" id="cv-experience" aria-labelledby="cv-exp-heading">
-            <h3 class="section-label" id="cv-exp-heading" style="margin-bottom:20px;">02 / Research &amp; Professional Experience</h3>
-            <div class="exp-list">
-              <article class="exp-entry">
-                <div class="exp-period">Dec 2023 – Present</div>
-                <div>
-                  <h4 class="exp-role">Researcher</h4>
-                  <p class="exp-org">Silverbush Lab, University of Pennsylvania <span>· Advisor: Dana Silverbush</span></p>
-                  <ul class="exp-bullets">
-                    <li>Analyzed serial CSF and tumor single-cell data from a phase 1 bivalent CAR T-cell trial in recurrent glioblastoma.</li>
-                    <li>Combined gene expression, TCR/BCR repertoires, and clinical follow-up to study why some patients respond and others progress.</li>
-                    <li>Found early cytotoxic NK-cell expansion in responders and clonal Treg and scavenger myeloid populations in non-responders.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="exp-entry">
-                <div class="exp-period">Nov 2021 – Jul 2023</div>
-                <div>
-                  <h4 class="exp-role">Computational Biologist</h4>
-                  <p class="exp-org">Broad Institute of MIT and Harvard <span>· Advisors: Ramnik Xavier, Vignesh Shanmugam</span></p>
-                  <ul class="exp-bullets">
-                    <li>Studied the tumor microenvironment in classic Hodgkin lymphoma using bulk RNA-seq and spatial transcriptomics.</li>
-                    <li>Built C-ZIPTF, a zero-inflated tensor factorization method for pulling out stable sample- and cell-type-specific gene programs.</li>
-                    <li>Wrote genetic demultiplexing workflows for pooled multiome (RNA + ATAC-seq) cohorts and helped with inflammatory bowel disease eQTL analyses.</li>
-                  </ul>
-                </div>
-              </article>
-
-              <article class="exp-entry">
-                <div class="exp-period">Aug 2019 – Nov 2021</div>
-                <div>
-                  <h4 class="exp-role">Technology Analyst</h4>
-                  <p class="exp-org">Goldman Sachs <span>· New York, NY</span></p>
-                  <ul class="exp-bullets">
-                    <li>Built and maintained Java and Python backend services for payment processing and liquidity workflows.</li>
-                    <li>Migrated services to AWS, worked on end-of-day transaction reporting, and helped move synchronous request-response pipelines onto Kafka.</li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <!-- 03 · Honors & Fellowships -->
-          <section class="editorial-section" id="cv-honors" aria-labelledby="cv-honors-heading">
-            <h3 class="section-label" id="cv-honors-heading" style="margin-bottom:18px;">03 / Honors &amp; Fellowships</h3>
-            <ul class="compact-ledger">
-              <li><span class="yr">2026</span><span><strong>Abramson Cancer Center Clinical or Translational Research Prize</strong> <span class="org">· UPenn</span></span></li>
-              <li><span class="yr">2026</span><span><strong>Penn Gold Humanism Honor Society</strong> <span class="org">· Perelman School of Medicine</span></span></li>
-              <li><span class="yr">2024</span><span><strong>Guggenheim Family Summer Research Fellowship</strong> <span class="org">· Perelman School of Medicine</span></span></li>
-              <li><span class="yr">2023–</span><span><strong>Twenty-First Century Scholar</strong> <span class="org">· Perelman School of Medicine</span></span></li>
-              <li><span class="yr">2019</span><span><strong>Phi Beta Kappa</strong> <span class="org">· Harvard University</span></span></li>
-              <li><span class="yr">2016–19</span><span><strong>John Harvard &amp; Harvard College Scholarships</strong> <span class="org">· Academic Distinction</span></span></li>
-              <li><span class="yr">2015</span><span><strong>Harvard University Detur Prize</strong> <span class="org">· First-year academic standing</span></span></li>
-            </ul>
-          </section>
-
-          <!-- 04 · Clinical Service & Leadership -->
-          <section class="editorial-section" id="cv-service" aria-labelledby="cv-service-heading">
-            <h3 class="section-label" id="cv-service-heading" style="margin-bottom:20px;">04 / Clinical Service &amp; Leadership</h3>
-            <div class="service-grid">
-              <article class="service-card">
-                <div class="service-top">
-                  <h4 class="service-title">Philadelphia Human Rights Clinic</h4>
-                  <span class="service-role">Operations Lead</span>
-                </div>
-                <p class="service-desc">Paired Physicians for Human Rights asylum evaluation referrals with volunteer clinicians and students across five Philadelphia medical schools.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-top">
-                  <h4 class="service-title">Refugee Health Clinic</h4>
-                  <span class="service-role">Care Navigator</span>
-                </div>
-                <p class="service-desc">Arranged interpreters, helped patients through clinic screenings, and ran follow-up calls to check on prescriptions and appointments.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-top">
-                  <h4 class="service-title">AI in Medicine Society</h4>
-                  <span class="service-role">VP of Research</span>
-                </div>
-                <p class="service-desc">Ran student research projects in clinical AI and connected students with Penn faculty mentors.</p>
-              </article>
-              <article class="service-card">
-                <div class="service-top">
-                  <h4 class="service-title">Rare Diseases Interest Group</h4>
-                  <span class="service-role">Leader</span>
-                </div>
-                <p class="service-desc">Helped organize student advocacy events and a preclinical lecture series on rare diseases.</p>
-              </article>
-            </div>
-          </section>
-
-          <!-- 05 · Teaching & Mentoring -->
-          <section class="editorial-section" id="cv-teaching" aria-labelledby="cv-teaching-heading">
-            <h3 class="section-label" id="cv-teaching-heading" style="margin-bottom:18px;">05 / Teaching &amp; Mentoring</h3>
-            <ul class="compact-ledger">
-              <li><span class="yr">2022</span><span><strong>Single-Cell RNA Sequencing Analysis</strong> <span class="org">· Human Cell Atlas (HCA) Workshop</span></span></li>
-              <li><span class="yr">2017–19</span><span><strong>Theory of Computer Science</strong> <span class="org">· Teaching Fellow, Harvard University</span></span></li>
-              <li><span class="yr">2017–18</span><span><strong>Abstraction and Design in Computation</strong> <span class="org">· Teaching Fellow, Harvard University</span></span></li>
-            </ul>
           </section>
         </div>
 
@@ -386,6 +225,6 @@
     </main>
   </div>
 
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

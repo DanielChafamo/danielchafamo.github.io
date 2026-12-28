@@ -580,69 +580,6 @@
     renderPublications();
   });
 
-  document.getElementById('print-cv-btn')?.addEventListener('click', () => window.print());
-
-  /* Two-Page Switcher (Overview vs CV) */
-  const pagePanels = {
-    overview: document.getElementById('page-overview'),
-    cv: document.getElementById('page-cv')
-  };
-  const railNavs = {
-    overview: document.getElementById('rail-nav-overview'),
-    cv: document.getElementById('rail-nav-cv')
-  };
-  const mobileNavs = {
-    overview: document.getElementById('mobile-nav-overview'),
-    cv: document.getElementById('mobile-nav-cv')
-  };
-  const pageBtns = document.querySelectorAll('[data-page-target]');
-  const CV_SECTION_IDS = new Set(['cv', 'cv-education', 'cv-experience', 'cv-honors', 'cv-service', 'cv-teaching']);
-
-  function setPage(page, { scrollToTop = true, updateHash = true } = {}) {
-    const target = page === 'cv' ? 'cv' : 'overview';
-    Object.entries(pagePanels).forEach(([k, el]) => el?.classList.toggle('active', k === target));
-    Object.entries(railNavs).forEach(([k, el]) => {
-      if (el) el.style.display = k === target ? 'block' : 'none';
-    });
-    Object.entries(mobileNavs).forEach(([k, el]) => {
-      if (el) el.style.display = k === target ? 'flex' : 'none';
-    });
-    pageBtns.forEach((btn) => {
-      if (btn.classList.contains('page-switch-btn')) {
-        const isAct = btn.dataset.pageTarget === target;
-        btn.classList.toggle('active', isAct);
-        btn.setAttribute('aria-pressed', String(isAct));
-      }
-    });
-    if (updateHash && history.replaceState) {
-      history.replaceState(null, '', target === 'cv' ? '#cv' : '#biography');
-    }
-    if (scrollToTop) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-  }
-
-  pageBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setPage(btn.dataset.pageTarget));
-  });
-
-  function syncFromHash() {
-    const hash = (window.location.hash || '').replace('#', '');
-    if (CV_SECTION_IDS.has(hash)) {
-      setPage('cv', { scrollToTop: hash === 'cv', updateHash: false });
-      if (hash !== 'cv') {
-        document.getElementById(hash)?.scrollIntoView();
-      }
-    } else {
-      setPage('overview', { scrollToTop: !hash, updateHash: false });
-      if (hash) {
-        document.getElementById(hash)?.scrollIntoView();
-      }
-    }
-  }
-
-  window.addEventListener('hashchange', syncFromHash);
-
   /* Scroll-Spy for Sticky Left Rail & Mobile Strip */
   const sections = document.querySelectorAll('main section[id]');
   const spyLinks = document.querySelectorAll('.rail-nav a[href^="#"], .mobile-nav-strip a[href^="#"]');
@@ -651,7 +588,7 @@
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.target.closest('.page-panel.active')) {
+          if (entry.isIntersecting) {
             const id = entry.target.id;
             spyLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
           }
@@ -1139,5 +1076,4 @@
 
   updateCounts();
   renderPublications();
-  syncFromHash();
 })();
