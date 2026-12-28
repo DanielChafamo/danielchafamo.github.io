@@ -1524,36 +1524,6 @@ input:focus-visible {
   margin-top: 4px;
 }
 
-/* Baking Kitchen Lab Protocols */
-.bake-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.bake-row {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--rule-soft);
-}
-
-.bake-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.bake-name {
-  font-family: var(--font-serif);
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--ink-primary);
-}
-
-.bake-proto {
-  font-size: 0.8rem;
-  color: var(--ink-secondary);
-  margin: 2px 0 0;
-}
-
 @media print {
   .identity-rail,
   .mobile-header,

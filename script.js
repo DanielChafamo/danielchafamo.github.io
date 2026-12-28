@@ -876,31 +876,6 @@
       return;
     }
 
-    if (activeEgg === 'baking') {
-      eggDrawerEl.innerHTML = `
-        <div class="egg-header">
-          <span class="egg-title">Baking Notes</span>
-          <button type="button" class="egg-close" data-egg-close aria-label="Close">✕</button>
-        </div>
-        <div class="bake-list">
-          <div class="bake-row">
-            <div class="bake-name">Cream Puffs (Choux au Craquelin)</div>
-            <p class="bake-proto">Cook the choux dough on the stove until a thin film sticks to the pan, and keep the oven door shut for the first 25 minutes.</p>
-          </div>
-          <div class="bake-row">
-            <div class="bake-name">Baklava</div>
-            <p class="bake-proto">Brush each sheet of phyllo lightly with clarified butter, then pour cool honey-citrus syrup over the tray right out of the oven.</p>
-          </div>
-          <div class="bake-row">
-            <div class="bake-name">Tiramisu</div>
-            <p class="bake-proto">Dip each ladyfinger in espresso for about a second so it does not turn soggy, layer with mascarpone cream, and chill overnight before adding cocoa.</p>
-          </div>
-        </div>
-        <p class="egg-note">Happy to swap recipes anytime.</p>
-      `;
-      return;
-    }
-
     if (activeEgg === 'chess') {
       const classic = CHESS_CLASSICS[classicIdx];
       const ranks = classic.side === 'w' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
