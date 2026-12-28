@@ -294,6 +294,70 @@ input:focus-visible {
   text-underline-offset: 3px;
 }
 
+.email-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.copy-email-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease), background-color var(--ease);
+}
+
+.copy-email-icon svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.copy-email-icon:hover {
+  color: var(--ink-primary);
+  border-color: var(--rule);
+  background: #fafafa;
+}
+
+.copy-email-icon.copied {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  background: #fafafa;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease), background-color var(--ease);
+}
+
+.copy-email-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+.copy-email-btn.copied {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #ffffff;
+}
+
 .rail-location {
   margin: 0;
   font-family: var(--font-mono);

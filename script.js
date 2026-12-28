@@ -1074,6 +1074,59 @@
     }
   });
 
+  /* Quiet click-to-copy email controls */
+  const COPY_ICON_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7a1.2 1.2 0 0 0-1.2-1.2H3.7a1.2 1.2 0 0 0-1.2 1.2v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></svg>';
+  const CHECK_ICON_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
+
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    let resetTimer = null;
+    btn.addEventListener('click', () => {
+      const email = btn.dataset.copyEmail;
+      if (!email) return;
+      const done = () => {
+        if (resetTimer) clearTimeout(resetTimer);
+        btn.classList.add('copied');
+        if (btn.classList.contains('copy-email-icon')) {
+          btn.innerHTML = CHECK_ICON_SVG;
+          btn.title = 'Copied!';
+        } else {
+          btn.textContent = 'Copied ✓';
+        }
+        resetTimer = setTimeout(() => {
+          btn.classList.remove('copied');
+          if (btn.classList.contains('copy-email-icon')) {
+            btn.innerHTML = COPY_ICON_SVG;
+            btn.title = `Copy ${email}`;
+          } else {
+            btn.textContent = 'Copy';
+          }
+        }, 1600);
+      };
+
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(() => {
+          fallbackCopy(email);
+          done();
+        });
+      } else {
+        fallbackCopy(email);
+        done();
+      }
+    });
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
   updateCounts();
   renderPublications();
 })();
