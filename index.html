@@ -26,7 +26,9 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="preload" href="fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=27" />
   <script>
     try {
       if (localStorage.getItem('dc-theme') === 'dark') {
@@ -219,7 +221,7 @@
                 <div class="track-filter-row">
                   <button type="button" class="track-toggle-btn" data-track-toggle="cart" aria-expanded="false" aria-controls="track-drawer-cart">
                     <span class="track-toggle-label">Graphical abstract &amp; papers</span>
-                    <span class="track-toggle-glyph" aria-hidden="true">+</span>
+                    <svg class="ui-icon ui-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25"/></svg>
                   </button>
                 </div>
                 <div class="track-drawer" id="track-drawer-cart" hidden></div>
@@ -236,7 +238,7 @@
                 <div class="track-filter-row">
                   <button type="button" class="track-toggle-btn" data-track-toggle="tensor" aria-expanded="false" aria-controls="track-drawer-tensor">
                     <span class="track-toggle-label">Graphical abstract &amp; papers</span>
-                    <span class="track-toggle-glyph" aria-hidden="true">+</span>
+                    <svg class="ui-icon ui-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25"/></svg>
                   </button>
                 </div>
                 <div class="track-drawer" id="track-drawer-tensor" hidden></div>
@@ -253,7 +255,7 @@
                 <div class="track-filter-row">
                   <button type="button" class="track-toggle-btn" data-track-toggle="spatial" aria-expanded="false" aria-controls="track-drawer-spatial">
                     <span class="track-toggle-label">Graphical abstract &amp; papers</span>
-                    <span class="track-toggle-glyph" aria-hidden="true">+</span>
+                    <svg class="ui-icon ui-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25"/></svg>
                   </button>
                 </div>
                 <div class="track-drawer" id="track-drawer-spatial" hidden></div>
@@ -272,7 +274,10 @@
                 <button type="button" class="seg-btn" data-filter="first" id="filter-first">First / Co-First <span class="cnt"></span></button>
                 <button type="button" class="seg-btn" data-filter="talk" id="filter-talk">Talks &amp; Abstracts <span class="cnt"></span></button>
               </div>
-              <input type="search" class="pub-search" id="pub-search-input" placeholder="Search title, venue, topic…" aria-label="Search publications" />
+              <span class="pub-search-wrap">
+                <svg class="ui-icon pub-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.4"/><path d="M10.5 10.5 13.5 13.5"/></svg>
+                <input type="search" class="pub-search" id="pub-search-input" placeholder="Search title, venue, topic…" aria-label="Search publications" />
+              </span>
             </div>
 
             <div class="pub-feed" id="publications-feed" aria-live="polite"></div>
@@ -294,6 +299,6 @@
     </main>
   </div>
 
-  <script src="script.js?v=29"></script>
+  <script src="script.js?v=30"></script>
 </body>
 </html>

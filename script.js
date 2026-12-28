@@ -1008,6 +1008,13 @@
     return track.svg.replace('{{DEFS}}', defs).replace(/\{\{P\}\}/g, prefix);
   }
 
+  const UI_ICONS = {
+    chevron: '<svg class="ui-icon ui-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.25 8 10.25 12 6.25"/></svg>',
+    expand: '<svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.75 2.75h3.5v3.5M6.25 13.25h-3.5v-3.5M13.25 2.75 9 7M2.75 13.25 7 9"/></svg>',
+    download: '<svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.75v7.5M5 7.5 8 10.5 11 7.5M3 13h10"/></svg>',
+    close: '<svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.25 4.25 11.75 11.75M11.75 4.25 4.25 11.75"/></svg>'
+  };
+
   let activeFilter = 'all';
   let query = '';
   const openAuthors = new Set();
@@ -1062,7 +1069,7 @@
           <span class="ga-label">${track.figLabel}</span>
           <div class="ga-head-right">
             <span class="ga-kicker">${track.figKicker}</span>
-            <button type="button" class="ga-expand-btn" data-ga-expand="${key}" aria-label="Expand ${track.figLabel}">Expand ⤢</button>
+            <button type="button" class="ga-expand-btn" data-ga-expand="${key}" aria-label="Expand ${track.figLabel}"><span>Expand</span>${UI_ICONS.expand}</button>
           </div>
         </div>
         <div class="ga-svg-wrap" data-ga-expand="${key}" role="button" tabindex="0" aria-label="Open full-screen plate for ${track.figLabel}" title="Click to expand archival plate">${getTrackSvg(key, 'inline-')}</div>
@@ -1091,9 +1098,7 @@
       card?.classList.remove('open');
       btn.setAttribute('aria-expanded', 'false');
       const lbl = btn.querySelector('.track-toggle-label');
-      const glyph = btn.querySelector('.track-toggle-glyph');
       if (lbl) lbl.textContent = 'Graphical abstract & papers';
-      if (glyph) glyph.textContent = '+';
     } else {
       openTracks.add(key);
       if (!drawer.innerHTML) renderTrackDrawer(key);
@@ -1101,9 +1106,7 @@
       card?.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       const lbl = btn.querySelector('.track-toggle-label');
-      const glyph = btn.querySelector('.track-toggle-glyph');
       if (lbl) lbl.textContent = 'Hide details';
-      if (glyph) glyph.textContent = '−';
     }
   }
 
@@ -1205,7 +1208,7 @@
                 ${badgeHtml}
               </span>
             </span>
-            <span class="pub-chevron" aria-hidden="true">${isExpanded ? '−' : '+'}</span>
+            <span class="pub-chevron" aria-hidden="true">${UI_ICONS.chevron}</span>
           </button>
           ${isExpanded ? `
             <div class="pub-expand-body">
@@ -1667,7 +1670,7 @@
           <div class="egg-header-right">
             <span class="egg-kbd-hint" aria-hidden="true">← →</span>
             <div class="chess-tabs" role="group" aria-label="Select novel">${tabsHtml}</div>
-            <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
+            <button type="button" class="egg-close" data-egg-close aria-label="Close">${UI_ICONS.close}</button>
           </div>
         </div>
         <div class="bookshelf-wrap">
@@ -1739,7 +1742,7 @@
           <div class="egg-header-right">
             <span class="egg-kbd-hint" aria-hidden="true">← →</span>
             <div class="chess-tabs" role="group" aria-label="Select classic game">${tabsHtml}</div>
-            <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
+            <button type="button" class="egg-close" data-egg-close aria-label="Close">${UI_ICONS.close}</button>
           </div>
         </div>
         <div class="chess-wrap">
@@ -2006,8 +2009,8 @@
           <div class="ga-lb-actions">
             <span class="egg-kbd-hint" aria-hidden="true">← →</span>
             <div class="chess-tabs" role="group" aria-label="Switch graphical abstract plate">${tabsHtml}</div>
-            <button type="button" class="ga-lb-btn" data-lb-download="${key}">Download SVG ↓</button>
-            <button type="button" class="egg-close" data-lb-close aria-label="Close archival plate">×</button>
+            <button type="button" class="ga-lb-btn" data-lb-download="${key}"><span>Download SVG</span>${UI_ICONS.download}</button>
+            <button type="button" class="egg-close" data-lb-close aria-label="Close archival plate">${UI_ICONS.close}</button>
           </div>
         </div>
         <div class="ga-lb-stage">${getTrackSvg(key, 'lb-')}</div>
@@ -2068,9 +2071,9 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 
     if (btnEl) {
-      const prev = btnEl.textContent;
+      const prevHtml = btnEl.innerHTML;
       btnEl.textContent = 'Downloaded ✓';
-      setTimeout(() => { btnEl.textContent = prev; }, 1600);
+      setTimeout(() => { btnEl.innerHTML = prevHtml; }, 1600);
     }
   }
 
