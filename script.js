@@ -836,7 +836,32 @@
 
   const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
+  const FAVORITE_NOVELS = [
+    {
+      roman: 'I',
+      title: 'Gilead',
+      author: 'Marilynne Robinson',
+      year: '2004',
+      quote: 'There are a thousand thousand reasons to live this life, every one of them sufficient.'
+    },
+    {
+      roman: 'II',
+      title: 'The Brothers Karamazov',
+      author: 'Fyodor Dostoevsky',
+      year: '1880',
+      quote: 'Though I may not believe in the order of the universe, yet I love the sticky little leaves as they open in spring.'
+    },
+    {
+      roman: 'III',
+      title: 'Beloved',
+      author: 'Toni Morrison',
+      year: '1987',
+      quote: 'You your best thing, Sethe. You are.'
+    }
+  ];
+
   let activeEgg = null;
+  let novelIdx = 0;
   let classicIdx = 0;
   let chessBoard = { ...CHESS_CLASSICS[0].pieces };
   let chessStep = 0;
@@ -890,50 +915,53 @@
     if (!eggDrawerEl || !activeEgg) return;
 
     if (activeEgg === 'novels') {
+      const book = FAVORITE_NOVELS[novelIdx];
+      const tabsHtml = FAVORITE_NOVELS.map((n, idx) => `
+        <button type="button" class="chess-tab ${idx === novelIdx ? 'active' : ''}" data-novel-jump="${idx}" aria-label="Select ${n.title}" aria-pressed="${idx === novelIdx}">${n.roman}</button>
+      `).join('');
+
+      const spinesHtml = FAVORITE_NOVELS.map((n, idx) => `
+        <button type="button" class="book-spine vol-${idx} ${idx === novelIdx ? 'active' : ''}" data-novel-jump="${idx}" aria-label="Open ${n.title} by ${n.author}" aria-pressed="${idx === novelIdx}">
+          <span class="book-spine-roman">${n.roman}</span>
+          <span class="book-spine-title">${n.title}</span>
+          <span class="book-spine-year">${n.year}</span>
+        </button>
+      `).join('');
+
       eggDrawerEl.innerHTML = `
         <div class="egg-header">
           <div class="egg-header-left">
             <span class="egg-title">Bookshelf</span>
             <span class="egg-subtitle">· Three Favorites</span>
           </div>
-          <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
+          <div class="egg-header-right">
+            <div class="chess-tabs" role="group" aria-label="Select novel">${tabsHtml}</div>
+            <button type="button" class="egg-close" data-egg-close aria-label="Close">×</button>
+          </div>
         </div>
-        <ol class="novel-list">
-          <li class="novel-item">
-            <span class="novel-num">I.</span>
-            <div>
-              <div class="novel-head">
-                <span class="novel-name">Gilead</span>
-                <span class="novel-author">Marilynne Robinson</span>
-                <span class="novel-year">· 2004</span>
+        <div class="bookshelf-wrap">
+          <div class="bookshelf-stage">
+            <div class="bookshelf-spines" role="group" aria-label="Books on shelf">${spinesHtml}</div>
+            <div class="bookshelf-ledge" aria-hidden="true"></div>
+          </div>
+          <div class="novel-folio">
+            <div class="novel-folio-top">
+              <span class="novel-badge">Volume ${book.roman} · ${book.year}</span>
+              <div>
+                <h3 class="novel-folio-title">${book.title}</h3>
+                <p class="novel-folio-author">${book.author}</p>
               </div>
-              <blockquote class="novel-quote">“There are a thousand thousand reasons to live this life, every one of them sufficient.”</blockquote>
+              <blockquote class="novel-epigraph">
+                <span class="novel-epigraph-mark" aria-hidden="true">“</span>
+                <p class="novel-epigraph-text">${book.quote}</p>
+              </blockquote>
             </div>
-          </li>
-          <li class="novel-item">
-            <span class="novel-num">II.</span>
-            <div>
-              <div class="novel-head">
-                <span class="novel-name">The Brothers Karamazov</span>
-                <span class="novel-author">Fyodor Dostoevsky</span>
-                <span class="novel-year">· 1880</span>
-              </div>
-              <blockquote class="novel-quote">“Though I may not believe in the order of the universe, yet I love the sticky little leaves as they open in spring.”</blockquote>
+            <div class="novel-footer">
+              <p class="egg-note">Always happy to get a good book recommendation.</p>
+              <button type="button" class="rail-btn" data-novel-next>Next book →</button>
             </div>
-          </li>
-          <li class="novel-item">
-            <span class="novel-num">III.</span>
-            <div>
-              <div class="novel-head">
-                <span class="novel-name">Beloved</span>
-                <span class="novel-author">Toni Morrison</span>
-                <span class="novel-year">· 1987</span>
-              </div>
-              <blockquote class="novel-quote">“You your best thing, Sethe. You are.”</blockquote>
-            </div>
-          </li>
-        </ol>
-        <p class="egg-note">Always happy to get a good book recommendation.</p>
+          </div>
+        </div>
       `;
       return;
     }
@@ -1014,6 +1042,17 @@
   eggDrawerEl?.addEventListener('click', (e) => {
     if (e.target.closest('[data-egg-close]')) {
       setEgg(null);
+      return;
+    }
+    const novelJump = e.target.closest('[data-novel-jump]');
+    if (novelJump) {
+      novelIdx = Number(novelJump.dataset.novelJump);
+      renderEgg();
+      return;
+    }
+    if (e.target.closest('[data-novel-next]')) {
+      novelIdx = (novelIdx + 1) % FAVORITE_NOVELS.length;
+      renderEgg();
       return;
     }
     const jumpBtn = e.target.closest('[data-chess-jump]');

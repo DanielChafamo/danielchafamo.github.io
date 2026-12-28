@@ -1390,86 +1390,258 @@ input:focus-visible {
   background: #fafafa;
 }
 
-/* Novels Shelf — Broadsheet / Bookplate Typography */
-.novel-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Novels Shelf — Tactile Monochrome Bookshelf & Ex-Libris Folio */
+.bookshelf-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  align-items: stretch;
 }
 
-.novel-item {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: 10px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule-soft);
-  align-items: baseline;
+.bookshelf-stage {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 14px 0;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: #fafafa;
+  align-self: flex-start;
 }
 
-.novel-item:first-child {
-  padding-top: 2px;
+.bookshelf-spines {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 6px 4px 0;
 }
 
-.novel-item:last-child {
+.bookshelf-ledge {
+  height: 7px;
+  margin: 0 -14px;
+  border-top: 2px solid var(--ink-primary);
+  background: linear-gradient(to bottom, #ebebeb, #f7f7f7);
+  border-radius: 0 0 5px 5px;
+}
+
+.book-spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+  border: 1.5px solid var(--ink-primary);
   border-bottom: none;
-  padding-bottom: 2px;
+  border-radius: 3px 3px 0 0;
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease, color 160ms ease, box-shadow 180ms ease;
+  box-shadow: inset 2px 0 0 rgba(17, 17, 17, 0.05), inset -2px 0 0 rgba(17, 17, 17, 0.04);
 }
 
-.novel-num {
+.book-spine::before,
+.book-spine::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 3px;
+  border-top: 1px solid rgba(17, 17, 17, 0.28);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.28);
+  pointer-events: none;
+}
+
+.book-spine::before {
+  top: 26px;
+}
+
+.book-spine::after {
+  bottom: 26px;
+}
+
+.book-spine.vol-0 {
+  width: 44px;
+  height: 210px;
+}
+
+.book-spine.vol-1 {
+  width: 54px;
+  height: 244px;
+  background-color: #f4f4f4;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(17, 17, 17, 0.04) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.book-spine.vol-2 {
+  width: 48px;
+  height: 224px;
+  background-color: #fbfbfb;
+}
+
+.book-spine:hover:not(.active) {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(17, 17, 17, 0.09);
+}
+
+.book-spine.active {
+  transform: translateY(-8px);
+  background-image: none;
+  background-color: var(--ink-primary);
+  color: #ffffff;
+  box-shadow: 0 7px 16px rgba(17, 17, 17, 0.18);
+}
+
+.book-spine.active::before,
+.book-spine.active::after {
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.book-spine-roman {
   font-family: var(--font-serif);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  opacity: 0.72;
   user-select: none;
 }
 
-.novel-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 9px;
-  row-gap: 2px;
-}
-
-.novel-name {
+.book-spine-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.05rem;
-  letter-spacing: -0.005em;
-  color: var(--ink-primary);
+  font-size: 0.78rem;
+  letter-spacing: 0.025em;
+  line-height: 1.1;
+  white-space: nowrap;
+  padding: 6px 0;
+  user-select: none;
 }
 
-.novel-author {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-}
-
-.novel-year {
+.book-spine-year {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
+  font-size: 0.58rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  opacity: 0.68;
+  user-select: none;
 }
 
-.novel-quote {
-  margin: 8px 0 0;
-  padding: 2px 0 2px 13px;
-  border-left: 1.5px solid var(--ink-primary);
-  font-family: var(--font-serif);
-  font-size: 0.89rem;
-  line-height: 1.58;
+.novel-folio {
+  flex: 1 1 250px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  animation: eggFade 180ms ease-out;
+}
+
+.novel-folio-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.novel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: #fafafa;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--ink-secondary);
 }
 
-.egg-note {
-  margin: 16px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule-soft);
+.novel-folio-title {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.8rem;
+  font-size: 1.34rem;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.novel-folio-author {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   color: var(--ink-muted);
-  text-align: right;
+  margin: 3px 0 0;
+}
+
+.novel-epigraph {
+  position: relative;
+  margin: 4px 0 0;
+  padding: 12px 14px 12px 16px;
+  border-left: 2px solid var(--ink-primary);
+  background: #fafafa;
+  border-radius: 0 4px 4px 0;
+}
+
+.novel-epigraph-mark {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 0.72;
+  color: var(--ink-primary);
+  opacity: 0.22;
+  margin-bottom: 6px;
+  user-select: none;
+}
+
+.novel-epigraph-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.64;
+  color: var(--ink-primary);
+}
+
+.novel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.novel-footer .egg-note {
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.novel-footer .rail-btn {
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 560px) {
+  .bookshelf-stage {
+    margin: 0 auto;
+  }
 }
 
 /* Chess History — Archival Monograph Diagram */
