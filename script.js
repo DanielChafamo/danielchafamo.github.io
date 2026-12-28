@@ -676,27 +676,112 @@
   const eggDrawerEl = document.getElementById('bio-egg-drawer');
   const eggBtns = document.querySelectorAll('.bio-egg-btn');
 
-  const CHESS_PUZZLES = [
+  const CHESS_CLASSICS = [
     {
-      name: 'Back-Rank Mate',
-      hint: 'Black’s king has no escape square. Send the rook all the way down the open file.',
-      from: 'd1',
-      to: 'd8',
-      pieces: { g8: 'bk', f7: 'bp', g7: 'bp', h7: 'bp', g1: 'wk', d1: 'wr', f2: 'wp', g2: 'wp', h2: 'wp' }
+      name: 'The Opera Game',
+      meta: 'Paul Morphy vs. Duke Karl & Count Isouard · Paris, 1858',
+      side: 'w',
+      prompt: 'White to move. Complete Morphy’s two-move finish.',
+      solvedNote: '16. Qb8+! Nxb8 17. Rd8#. Morphy gave up his queen to clear the d-file for checkmate during a performance of The Barber of Seville.',
+      steps: [
+        {
+          from: 'b3',
+          to: 'b8',
+          san: '16. Qb8+!',
+          hint: 'Sacrifice the queen on the back rank to pull the d7 knight off the d-file.',
+          reply: { from: 'd7', to: 'b8', san: '16... Nxb8' },
+          afterReply: '16. Qb8+! Black must capture with 16... Nxb8. Finish the mate.'
+        },
+        {
+          from: 'd1',
+          to: 'd8',
+          san: '17. Rd8#',
+          hint: 'The bishop on g5 covers d8 and e7. Bring the rook straight down.'
+        }
+      ],
+      pieces: {
+        a2: 'wp', a7: 'bp', b2: 'wp', b3: 'wq', c1: 'wk', c2: 'wp', d1: 'wr',
+        d7: 'bn', e4: 'wp', e5: 'bp', e6: 'bq', e8: 'bk', f2: 'wp', f7: 'bp',
+        f8: 'bb', g2: 'wp', g5: 'wb', g7: 'bp', h2: 'wp', h7: 'bp', h8: 'br'
+      }
     },
     {
-      name: 'Battery on the Long Diagonal',
-      hint: 'The b2 bishop protects g7, so the queen can step right in front of the black king.',
-      from: 'h6',
-      to: 'g7',
-      pieces: { g8: 'bk', f8: 'br', f7: 'bp', h7: 'bp', g1: 'wk', h6: 'wq', b2: 'wb', f2: 'wp', g2: 'wp', h2: 'wp' }
+      name: 'The Immortal Game',
+      meta: 'Adolf Anderssen vs. Lionel Kieseritzky · London, 1851',
+      side: 'w',
+      prompt: 'White to move. Down both rooks and a bishop, find the mate in two.',
+      solvedNote: '22. Qf6+! Nxf6 23. Be7#. Anderssen gave up both rooks, a bishop, and his queen to mate with three minor pieces.',
+      steps: [
+        {
+          from: 'f3',
+          to: 'f6',
+          san: '22. Qf6+!',
+          hint: 'Give up the queen on f6 so the g8 knight has to abandon the e7 square.',
+          reply: { from: 'g8', to: 'f6', san: '22... Nxf6' },
+          afterReply: '22. Qf6+! Forced 22... Nxf6. Deliver checkmate.'
+        },
+        {
+          from: 'd6',
+          to: 'e7',
+          san: '23. Be7#',
+          hint: 'Now that e7 is unguarded, step the dark-squared bishop in for mate.'
+        }
+      ],
+      pieces: {
+        a1: 'bq', a2: 'wp', a6: 'bn', a7: 'bp', a8: 'br', b5: 'bp', c2: 'wp',
+        c8: 'bb', d3: 'wp', d5: 'wn', d6: 'wb', d7: 'bp', d8: 'bk', e2: 'wk',
+        e5: 'wp', f3: 'wq', f7: 'bp', g1: 'bb', g4: 'wp', g7: 'wn', g8: 'bn',
+        h5: 'wp', h7: 'bp', h8: 'br'
+      }
     },
     {
-      name: 'Philidor’s Smothered Mate',
-      hint: 'Black’s own rook and pawns box the king in on h8. Look for the knight jump.',
-      from: 'g5',
-      to: 'f7',
-      pieces: { h8: 'bk', g8: 'br', g7: 'bp', h7: 'bp', g1: 'wk', g5: 'wn', f2: 'wp', g2: 'wp', h2: 'wp' }
+      name: 'The Gold Coin Game',
+      meta: 'Stepan Levitsky vs. Frank Marshall · Breslau, 1912',
+      side: 'b',
+      prompt: 'Black to move. Find Marshall’s famous quiet queen move.',
+      solvedNote: '23... Qg3!! White resigned on the spot. Every way of capturing the queen runs into mate or a losing knight fork.',
+      steps: [
+        {
+          from: 'c3',
+          to: 'g3',
+          san: '23... Qg3!!',
+          hint: 'Put the queen right in front of the white king where it can be taken three different ways, threatening Qxh2#.'
+        }
+      ],
+      pieces: {
+        a2: 'wp', a7: 'bp', b7: 'bp', c2: 'wp', c3: 'bq', c5: 'wr', d4: 'bn',
+        e6: 'bp', f1: 'wr', f2: 'wp', f8: 'br', g1: 'wk', g2: 'wp', g5: 'wq',
+        g7: 'bp', g8: 'bk', h2: 'wp', h3: 'br', h7: 'bp'
+      }
+    },
+    {
+      name: 'Boden’s Mate',
+      meta: 'R. Schulder vs. Samuel Boden · London, 1853',
+      side: 'b',
+      prompt: 'Black to move. Find the two-move crisscrossing bishop mate.',
+      solvedNote: '14... Qxc3+! 15. bxc3 Ba3#. The queen sacrifice tears open the a3-c1 diagonal for the classic two-bishop mate.',
+      steps: [
+        {
+          from: 'f6',
+          to: 'c3',
+          san: '14... Qxc3+!',
+          hint: 'Capture on c3 with the queen to drag the b2 pawn out of the way.',
+          reply: { from: 'b2', to: 'c3', san: '15. bxc3' },
+          afterReply: '14... Qxc3+! Forced 15. bxc3. Complete Boden’s Mate.'
+        },
+        {
+          from: 'f8',
+          to: 'a3',
+          san: '15... Ba3#',
+          hint: 'Your bishop on f5 already guards b1 and c2. Slide the other bishop to a3.'
+        }
+      ],
+      pieces: {
+        a2: 'wp', a7: 'bp', b2: 'wp', b7: 'bp', c1: 'wk', c3: 'wp', c6: 'bn',
+        c7: 'bp', c8: 'bk', d1: 'wr', d2: 'wn', d5: 'wb', e3: 'wb', e8: 'br',
+        f2: 'wp', f3: 'wq', f4: 'wp', f5: 'bb', f6: 'bq', f8: 'bb', g7: 'bp',
+        h1: 'wr', h2: 'wp', h7: 'bp', h8: 'br'
+      }
     }
   ];
 
@@ -707,13 +792,27 @@
   const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
   let activeEgg = null;
-  let puzzleIdx = 0;
+  let classicIdx = 0;
+  let chessBoard = { ...CHESS_CLASSICS[0].pieces };
+  let chessStep = 0;
   let chessSelected = null;
   let chessSolved = false;
-  let chessMessage = 'White to move. Mate in 1. Click a white piece, then its destination square.';
+  let chessWaiting = false;
+  let chessTimer = null;
+  let chessLastMove = [];
+  let chessMessage = CHESS_CLASSICS[0].prompt;
   let wrongSq = null;
 
+  function clearChessTimer() {
+    if (chessTimer) {
+      clearTimeout(chessTimer);
+      chessTimer = null;
+    }
+    chessWaiting = false;
+  }
+
   function setEgg(egg) {
+    clearChessTimer();
     activeEgg = activeEgg === egg ? null : egg;
     eggBtns.forEach((b) => b.classList.toggle('active', b.dataset.egg === activeEgg));
     if (!eggDrawerEl) return;
@@ -726,12 +825,17 @@
     renderEgg();
   }
 
-  function resetChess(nextIndex = puzzleIdx) {
-    puzzleIdx = (nextIndex + CHESS_PUZZLES.length) % CHESS_PUZZLES.length;
+  function resetChess(nextIndex = classicIdx) {
+    clearChessTimer();
+    classicIdx = (nextIndex + CHESS_CLASSICS.length) % CHESS_CLASSICS.length;
+    const classic = CHESS_CLASSICS[classicIdx];
+    chessBoard = { ...classic.pieces };
+    chessStep = 0;
     chessSelected = null;
     chessSolved = false;
+    chessLastMove = [];
     wrongSq = null;
-    chessMessage = 'White to move. Mate in 1. Click a white piece, then its destination square.';
+    chessMessage = classic.prompt;
     renderEgg();
   }
 
@@ -798,23 +902,21 @@
     }
 
     if (activeEgg === 'chess') {
-      const puz = CHESS_PUZZLES[puzzleIdx];
-      const boardPieces = { ...puz.pieces };
-      if (chessSolved) {
-        boardPieces[puz.to] = boardPieces[puz.from];
-        delete boardPieces[puz.from];
-      }
+      const classic = CHESS_CLASSICS[classicIdx];
+      const ranks = classic.side === 'w' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
+      const fileIdxs = classic.side === 'w' ? [0, 1, 2, 3, 4, 5, 6, 7] : [7, 6, 5, 4, 3, 2, 1, 0];
 
       let squaresHtml = '';
-      for (let rank = 8; rank >= 1; rank--) {
-        for (let f = 0; f < 8; f++) {
+      for (const rank of ranks) {
+        for (const f of fileIdxs) {
           const sq = `${FILES[f]}${rank}`;
-          const isLight = (rank + f) % 2 === 1;
-          const piece = boardPieces[sq] || '';
+          const isLight = (rank + f) % 2 === 0;
+          const piece = chessBoard[sq] || '';
           const classes = ['chess-sq', isLight ? 'light' : 'dark'];
           if (piece) classes.push(piece.startsWith('w') ? 'white-piece' : 'black-piece');
+          if (chessLastMove.includes(sq) && !chessSolved) classes.push('last-move');
           if (chessSelected === sq) classes.push('selected');
-          if (chessSolved && sq === puz.to) classes.push('solved');
+          if (chessSolved && chessLastMove.includes(sq)) classes.push('solved');
           if (wrongSq === sq) classes.push('wrong');
           squaresHtml += `<button type="button" class="${classes.join(' ')}" data-sq="${sq}" aria-label="${sq}${piece ? ' ' + piece : ''}">${piece ? PIECE_GLYPH[piece] : ''}</button>`;
         }
@@ -822,18 +924,21 @@
 
       eggDrawerEl.innerHTML = `
         <div class="egg-header">
-          <span class="egg-title">Chess · Puzzle ${puzzleIdx + 1} / ${CHESS_PUZZLES.length}</span>
+          <span class="egg-title">Chess History · ${classicIdx + 1} / ${CHESS_CLASSICS.length}</span>
           <button type="button" class="egg-close" data-egg-close aria-label="Close">✕</button>
         </div>
         <div class="chess-wrap">
-          <div class="chess-board" role="grid" aria-label="Chess puzzle board">${squaresHtml}</div>
+          <div class="chess-board" role="grid" aria-label="Classic chess position board">${squaresHtml}</div>
           <div class="chess-side">
-            <h3 class="chess-puzzle-name">${puz.name}</h3>
+            <div>
+              <h3 class="chess-puzzle-name">${classic.name}</h3>
+              <p class="chess-meta">${classic.meta}</p>
+            </div>
             <p class="chess-status ${chessSolved ? 'solved' : ''}">${chessMessage}</p>
             <div class="chess-controls">
               <button type="button" class="rail-btn" data-chess-hint>Hint</button>
               <button type="button" class="rail-btn" data-chess-reset>Reset</button>
-              <button type="button" class="rail-btn" data-chess-next>Next puzzle →</button>
+              <button type="button" class="rail-btn" data-chess-next>Next classic →</button>
             </div>
           </div>
         </div>
@@ -851,48 +956,75 @@
       return;
     }
     if (e.target.closest('[data-chess-hint]')) {
-      chessMessage = CHESS_PUZZLES[puzzleIdx].hint;
-      renderEgg();
+      if (!chessSolved && !chessWaiting) {
+        const step = CHESS_CLASSICS[classicIdx].steps[chessStep];
+        chessMessage = step.hint;
+        renderEgg();
+      }
       return;
     }
     if (e.target.closest('[data-chess-reset]')) {
-      resetChess(puzzleIdx);
+      resetChess(classicIdx);
       return;
     }
     if (e.target.closest('[data-chess-next]')) {
-      resetChess(puzzleIdx + 1);
+      resetChess(classicIdx + 1);
       return;
     }
     const sqBtn = e.target.closest('[data-sq]');
-    if (sqBtn && !chessSolved) {
+    if (sqBtn && !chessSolved && !chessWaiting) {
       const sq = sqBtn.dataset.sq;
-      const puz = CHESS_PUZZLES[puzzleIdx];
-      const piece = puz.pieces[sq];
+      const classic = CHESS_CLASSICS[classicIdx];
+      const step = classic.steps[chessStep];
+      const piece = chessBoard[sq];
+      const isOwn = Boolean(piece && piece.startsWith(classic.side));
       wrongSq = null;
 
       if (!chessSelected) {
-        if (piece && piece.startsWith('w')) {
+        if (isOwn) {
           chessSelected = sq;
-          chessMessage = `Selected ${sq}. Now click the winning square.`;
+          chessMessage = `Selected ${sq}. Click the destination square.`;
           renderEgg();
         }
       } else if (sq === chessSelected) {
         chessSelected = null;
-        chessMessage = 'White to move. Mate in 1.';
+        chessMessage = chessStep === 0 ? classic.prompt : classic.steps[chessStep - 1].afterReply;
         renderEgg();
-      } else if (piece && piece.startsWith('w')) {
+      } else if (isOwn) {
         chessSelected = sq;
-        chessMessage = `Selected ${sq}. Now click the winning square.`;
+        chessMessage = `Selected ${sq}. Click the destination square.`;
         renderEgg();
-      } else if (chessSelected === puz.from && sq === puz.to) {
-        chessSolved = true;
+      } else if (chessSelected === step.from && sq === step.to) {
+        chessBoard[step.to] = chessBoard[step.from];
+        delete chessBoard[step.from];
+        chessLastMove = [step.from, step.to];
         chessSelected = null;
-        chessMessage = `Checkmate (${puz.from} to ${puz.to}#). Send me an email if you want to play a game.`;
-        renderEgg();
+
+        if (chessStep === classic.steps.length - 1) {
+          chessSolved = true;
+          chessMessage = classic.solvedNote;
+          renderEgg();
+        } else {
+          chessWaiting = true;
+          chessMessage = `${step.san} Playing forced reply...`;
+          renderEgg();
+          chessTimer = setTimeout(() => {
+            if (step.reply) {
+              chessBoard[step.reply.to] = chessBoard[step.reply.from];
+              delete chessBoard[step.reply.from];
+              chessLastMove = [step.reply.from, step.reply.to];
+            }
+            chessStep += 1;
+            chessWaiting = false;
+            chessTimer = null;
+            chessMessage = step.afterReply;
+            renderEgg();
+          }, 480);
+        }
       } else {
         wrongSq = sq;
         chessSelected = null;
-        chessMessage = 'Not mate in 1. Try another square, or click Hint.';
+        chessMessage = 'Not the historic move. Try another square, or click Hint.';
         renderEgg();
       }
     }
