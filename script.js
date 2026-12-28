@@ -1150,22 +1150,24 @@
       return true;
     }).sort((a, b) => b.year - a.year);
 
+    const isFiltered = activeFilter !== 'all' || Boolean(term);
+
     if (!items.length) {
-      feedEl.innerHTML = `<p style="padding:18px 0;color:var(--ink-muted);font-size:0.84rem;">No entries match the current filter. <button type="button" class="pub-action" id="reset-pub-btn" style="margin-left:8px;color:var(--accent-terracotta);">Reset</button></p>`;
-      document.getElementById('reset-pub-btn')?.addEventListener('click', () => {
-        activeFilter = 'all';
-        query = '';
-        if (searchEl) searchEl.value = '';
-        filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
-        renderPublications();
-      });
+      feedEl.innerHTML = `<p class="pub-empty">No entries match the current filter. <button type="button" class="pub-action pub-clear-btn" data-reset-pub>Clear filter</button></p>`;
       return;
     }
 
     const allExpanded = items.length > 0 && items.every((p) => openDrawers.has(`row:${p.id}`));
+    const statusText = isFiltered
+      ? `Showing ${items.length} of ${PUBLICATIONS.length} entries`
+      : `${items.length} entries`;
 
     const toggleBarHtml = `
       <div class="pub-expand-bar">
+        <span class="pub-status">
+          <span>${statusText}</span>
+          ${isFiltered ? '<button type="button" class="pub-action pub-clear-btn" data-reset-pub>Clear</button>' : ''}
+        </span>
         <button type="button" class="pub-action" data-toggle-all="${allExpanded ? 'collapse' : 'expand'}">
           ${allExpanded ? 'Collapse all' : 'Expand all'}
         </button>
@@ -1193,7 +1195,7 @@
         : `<span class="pub-year-tag"><span class="sr-only">${p.year}</span></span>`;
 
       return `
-        <article class="pub-row${showYear && idx > 0 ? ' year-group-start' : ''}" id="pub-${p.id}">
+        <article class="pub-row${showYear && idx > 0 ? ' year-group-start' : ''}${isExpanded ? ' is-open' : ''}" id="pub-${p.id}">
           <button type="button" class="pub-trigger" data-toggle-row="${p.id}" aria-expanded="${isExpanded}">
             ${yearHtml}
             <span class="pub-title-wrap">
@@ -1233,6 +1235,17 @@
   }
 
   feedEl?.addEventListener('click', (e) => {
+    const resetBtn = e.target.closest('[data-reset-pub]');
+    if (resetBtn) {
+      activeFilter = 'all';
+      query = '';
+      if (searchEl) searchEl.value = '';
+      filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+      renderPublications();
+      searchEl?.focus();
+      return;
+    }
+
     const toggleAll = e.target.closest('[data-toggle-all]');
     if (toggleAll) {
       const expand = toggleAll.dataset.toggleAll === 'expand';
@@ -1279,8 +1292,12 @@
       const fullUrl = `${base}${hash}`;
       try { history.replaceState(null, '', hash); } catch (_) {}
       const done = () => {
+        linkBtn.classList.add('copied');
         linkBtn.textContent = 'Link copied ✓';
-        setTimeout(() => { linkBtn.textContent = 'Copy link'; }, 1600);
+        setTimeout(() => {
+          linkBtn.classList.remove('copied');
+          linkBtn.textContent = 'Copy link';
+        }, 1600);
       };
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(fullUrl).then(done).catch(() => {
@@ -1299,8 +1316,12 @@
       const pub = PUBLICATIONS.find((p) => p.id === cp.dataset.copy);
       if (!pub) return;
       const done = () => {
+        cp.classList.add('copied');
         cp.textContent = 'Copied ✓';
-        setTimeout(() => { cp.textContent = 'Copy BibTeX'; }, 1600);
+        setTimeout(() => {
+          cp.classList.remove('copied');
+          cp.textContent = 'Copy BibTeX';
+        }, 1600);
       };
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(pub.bibtex).then(done).catch(() => {
@@ -1800,6 +1821,10 @@
         if (isOwn) {
           chessSelected = sq;
           chessMessage = `Selected ${sq}. Click the destination square.`;
+          renderEgg();
+        } else {
+          const sideLabel = classic.side === 'w' ? 'White' : 'Black';
+          chessMessage = `Click one of ${sideLabel}’s pieces first to move.`;
           renderEgg();
         }
       } else if (sq === chessSelected) {
