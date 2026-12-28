@@ -725,9 +725,9 @@
   function renderChessPieceSvg(code) {
     const isWhite = code.startsWith('w');
     const type = code[1];
-    const fill = isWhite ? '#ffffff' : '#111111';
-    const stroke = '#111111';
-    const detail = isWhite ? '#111111' : '#ffffff';
+    const fill = isWhite ? 'var(--piece-w-fill)' : 'var(--piece-b-fill)';
+    const stroke = isWhite ? 'var(--piece-w-stroke)' : 'var(--piece-b-stroke)';
+    const detail = isWhite ? 'var(--piece-w-stroke)' : 'var(--piece-b-detail)';
 
     const shapes = {
       k: `<g fill="${fill}" stroke="${stroke}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
@@ -1126,6 +1126,33 @@
     try { document.execCommand('copy'); } catch (_) {}
     document.body.removeChild(ta);
   }
+
+  /* Paper / Ink theme toggle */
+  const themeBtns = document.querySelectorAll('[data-theme-toggle]');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme, persist = false) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#111111' : '#ffffff');
+    const label = isDark ? 'Switch to Paper theme' : 'Switch to Ink theme';
+    themeBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+    if (persist) {
+      try { localStorage.setItem('dc-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    }
+  }
+
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
+  });
 
   updateCounts();
   renderPublications();
