@@ -382,7 +382,7 @@
   const RESEARCH_TRACKS = {
     cart: {
       roman: 'I',
-      title: 'Tumor-Immune Remodeling in Cancer Immunotherapy',
+      title: 'Endogenous Immune Dynamics in Cellular Immunotherapy',
       filename: 'chafamo-fig-1-car-t-remodeling.svg',
       figLabel: 'Fig. I · Graphical Abstract',
       figKicker: 'Cell 2026 · Nat Med 2025',
@@ -577,7 +577,7 @@
     },
     tensor: {
       roman: 'II',
-      title: 'Statistical & Tensor Methods for Genomics',
+      title: 'Higher-Order Tensor Models for Clinical Genomics',
       filename: 'chafamo-fig-2-cziptf-scbtf.svg',
       figLabel: 'Fig. II · Graphical Abstract',
       figKicker: 'BMC Bioinf 2024 · La Mat 2025',
@@ -815,7 +815,7 @@
     },
     spatial: {
       roman: 'III',
-      title: 'Spatial Microenvironments & Population Immune Genetics',
+      title: 'Spatial Tissue Niches & Regulatory Immune Genetics',
       filename: 'chafamo-fig-3-spatial-multiome.svg',
       figLabel: 'Fig. III · Graphical Abstract',
       figKicker: 'Nature 2026 · Nat Comm 2026',

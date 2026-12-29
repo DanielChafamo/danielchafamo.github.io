@@ -165,7 +165,7 @@
                 Most of my work asks why some tumors respond to immunotherapy and others do not. At Penn, I analyze serial CSF and tumor single-cell data from a phase 1 CAR T-cell trial in recurrent glioblastoma. In that cohort, patients who responded expanded cytotoxic NK cells early, while non-responders showed clonal Tregs and scavenger myeloid cells (<a href="https://doi.org/10.1016/j.cell.2026.05.026" target="_blank" rel="noopener noreferrer" data-paper-preview="cell-2026"><em>Cell</em>, 2026</a>). At the Broad, I built <a href="https://github.com/klarman-cell-observatory/scBTF" target="_blank" rel="noopener noreferrer" data-paper-preview="bmc-2024">C-ZIPTF</a> to factorize sparse single-cell tensors, helped map the local immune neighborhood in classic <a href="https://doi.org/10.1038/s41467-025-67539-1" target="_blank" rel="noopener noreferrer" data-paper-preview="natcomm-2026">Hodgkin lymphoma</a>, and worked on a large <a href="https://doi.org/10.1038/s41586-026-11078-2" target="_blank" rel="noopener noreferrer" data-paper-preview="nature-2026">immune multiome atlas</a>.
               </p>
               <p>
-                Looking ahead, I hope to work as an <strong>oncologist and investigator</strong>, using longitudinal patient data and statistical models to design more effective immunotherapies. Away from the hospital and lab, I spend time reading <button type="button" class="bio-egg-btn" data-egg="novels" id="egg-btn-novels" aria-expanded="false" aria-controls="bio-egg-drawer" title="Open bookshelf">novels</button>, playing <button type="button" class="bio-egg-btn" data-egg="chess" id="egg-btn-chess" aria-expanded="false" aria-controls="bio-egg-drawer" title="Complete classic chess positions">chess</button>, and baking desserts.
+                Moving forward, I plan to train as an <strong>oncologist and investigator</strong>. Clinical trials increasingly collect serial biopsies, blood, and CSF over the course of treatment, giving us a direct look at how tumors and immune cells adapt under selective pressure. I want to pair patient care with statistical genomics, using longitudinal trial cohorts to pinpoint how resistance develops and design rational combination therapies. Away from the hospital and lab, I spend time reading <button type="button" class="bio-egg-btn" data-egg="novels" id="egg-btn-novels" aria-expanded="false" aria-controls="bio-egg-drawer" title="Open bookshelf">novels</button>, playing <button type="button" class="bio-egg-btn" data-egg="chess" id="egg-btn-chess" aria-expanded="false" aria-controls="bio-egg-drawer" title="Complete classic chess positions">chess</button>, and baking desserts.
               </p>
             </div>
 
@@ -211,16 +211,16 @@
           <!-- 03 · Research Focus -->
           <section class="editorial-section" id="research" aria-labelledby="research-heading">
             <h2 class="section-label" id="research-heading">03 / Research Focus</h2>
-            <p class="research-intro">My research focuses on three main questions:</p>
+            <p class="research-intro">My research centers on three questions connecting human immunology, tissue biology, and statistical genomics:</p>
 
             <div class="research-tracks">
               <article class="track-item" id="track-cart" data-track-card="cart">
                 <div class="track-head">
-                  <h3 class="track-title">I. How does the host immune system decide whether cellular immunotherapy works?</h3>
+                  <h3 class="track-title">I. How does a patient’s endogenous immune state govern response and resistance to cellular immunotherapy?</h3>
                   <span class="track-venues">Cell 2026 · Nat Med 2025</span>
                 </div>
                 <p class="track-desc">
-                  When engineered CAR T cells enter a solid tumor like glioblastoma, they often activate even in patients whose tumors keep growing. What separates an early cytotoxic CD56<sup>dim</sup>CD16<sup>+</sup> NK cell response from clonal Treg expansion or suppressive myeloid states in serial CSF and tumor samples? If the <strong>endogenous immune compartment</strong> sets the ceiling on clinical response, can we track it over time and steer it toward tumor control?
+                  Engineered T-cell therapies are mostly designed around the infused product itself, yet in solid tumors such as glioblastoma, CAR T cells can traffic and activate even when tumors continue to grow. What baseline tissue states and early cytokine signals steer the host immune compartment toward bystander innate cytotoxicity rather than regulatory T-cell and myeloid suppression? Can serial profiling of accessible compartments like CSF or blood give us an early readout of a patient’s immune trajectory and guide combination strategies before clinical relapse?
                 </p>
                 <div class="track-filter-row">
                   <button type="button" class="track-toggle-btn" data-track-toggle="cart" aria-expanded="false" aria-controls="track-drawer-cart">
@@ -233,11 +233,11 @@
 
               <article class="track-item" id="track-tensor" data-track-card="tensor">
                 <div class="track-head">
-                  <h3 class="track-title">II. How can we model multi-patient single-cell data without flattening its structure?</h3>
+                  <h3 class="track-title">II. How can we extract reproducible biological programs from sparse, multi-dimensional patient cohorts?</h3>
                   <span class="track-venues">BMC Bioinf 2024 · La Mat 2025</span>
                 </div>
                 <p class="track-desc">
-                  Single-cell and spatial studies naturally form higher-order arrays across <em>donors × cell types × genes</em>, yet standard pipelines collapse them into two-dimensional matrices and ignore heavy zero inflation. Using probabilistic tensor factorization (like <strong>C-ZIPTF</strong> in <a href="https://github.com/klarman-cell-observatory/scBTF" target="_blank" rel="noopener noreferrer">scBTF</a>) and consensus aggregation, how can we pull out reproducible gene programs across sparse clinical cohorts rather than noise or batch effects?
+                  Clinical single-cell and spatial studies vary across donors, timepoints, cell types, and molecular modalities at once. Collapsing these higher-order arrays into two-dimensional matrices throws away shared structure across axes and often tangles true biological variation with technical dropout or batch effects. How do we build probabilistic tensor and latent-variable models that account for severe count sparsity, quantify factor stability, and isolate coordinated gene programs that hold up across independent cohorts?
                 </p>
                 <div class="track-filter-row">
                   <button type="button" class="track-toggle-btn" data-track-toggle="tensor" aria-expanded="false" aria-controls="track-drawer-tensor">
@@ -250,11 +250,11 @@
 
               <article class="track-item" id="track-spatial" data-track-card="spatial">
                 <div class="track-head">
-                  <h3 class="track-title">III. How do local tissue niches and inherited variants shape immune disease and tumor survival?</h3>
+                  <h3 class="track-title">III. How do local tissue niches and germline regulatory variants shape pathogenic immune and tumor states?</h3>
                   <span class="track-venues">Nature 2026 · Nat Comm 2026</span>
                 </div>
                 <p class="track-desc">
-                  Malignant cells often rely on short-range cues from nearby non-malignant cells, such as paracrine <strong>IL-13 / IL4R-IL13RA1</strong> signaling around Hodgkin-Reed-Sternberg cells. At the same time, inherited non-coding variants shift chromatin accessibility and gene expression in specific immune cell types across populations. How can spatial transcriptomics and population-scale multiome atlases pinpoint which local signals and regulatory elements are genuinely causal and druggable?
+                  Cells in diseased tissue respond to two sets of instructions: inherited genetic variants that tune enhancer activity in specific cell types, and short-range signals from neighboring cells in the local microenvironment. Malignant cells, for example, can depend on paracrine cytokines from surrounding lymphoid and myeloid neighbors to survive, even when tumor-intrinsic drivers are well known. By pairing high-resolution spatial profiling with population-scale multiome genetics, how can we tell passive bystander interactions apart from causal, druggable survival dependencies?
                 </p>
                 <div class="track-filter-row">
                   <button type="button" class="track-toggle-btn" data-track-toggle="spatial" aria-expanded="false" aria-controls="track-drawer-spatial">
@@ -303,6 +303,6 @@
     </main>
   </div>
 
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=31"></script>
 </body>
 </html>
