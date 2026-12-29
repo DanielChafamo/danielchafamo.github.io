@@ -760,6 +760,12 @@ html[data-theme="dark"] .theme-toggle-btn svg {
    Section 03 — Research Focus (Clean Monochrome Left-Accented Cards)
    ========================================================================== */
 
+.research-intro {
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+}
+
 .research-tracks {
   display: flex;
   flex-direction: column;
@@ -790,18 +796,18 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 }
 
 .track-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-4);
   margin-bottom: var(--space-2);
 }
 
 .track-title {
   font-family: var(--font-serif);
-  font-size: var(--text-lg);
+  font-size: 1.05rem;
   font-weight: 500;
+  line-height: 1.38;
   font-variant-numeric: lining-nums;
   margin: 0;
   color: var(--ink-primary);
@@ -811,6 +817,13 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 580px) {
+  .track-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .track-desc {
