@@ -1224,7 +1224,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 .track-paper-title {
   font-family: var(--font-serif);
   font-size: var(--text-base);
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: lining-nums;
   line-height: 1.4;
   color: var(--ink-primary);
@@ -1468,7 +1468,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 .pub-title {
   font-family: var(--font-serif);
   font-size: var(--text-md);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.28;
   font-variant-numeric: lining-nums;
   margin: 0;
@@ -2632,7 +2632,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   margin: 0 0 var(--space-2);
   font-family: var(--font-serif);
   font-size: var(--text-md);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.28;
   font-variant-numeric: lining-nums;
   color: var(--ink-primary);
