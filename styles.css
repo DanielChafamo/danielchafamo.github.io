@@ -1,7 +1,23 @@
 /* ==========================================================================
    Daniel Chafamo — Monochrome Editorial Split-Rail Academic Portfolio
-   Crisp white canvas, pure black ink, hairline rules, Google Sans & Google Sans Code.
+   Crisp white canvas, pure black ink, hairline rules, Goldman Sans & Google Sans Code.
    ========================================================================== */
+
+@font-face {
+  font-family: 'Goldman Sans';
+  font-style: normal;
+  font-weight: 250 700;
+  font-display: swap;
+  src: url('fonts/goldman-sans-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Goldman Sans';
+  font-style: italic;
+  font-weight: 250 700;
+  font-display: swap;
+  src: url('fonts/goldman-sans-variable-italic.woff2') format('woff2');
+}
 
 @font-face {
   font-family: 'Google Sans';
@@ -156,8 +172,8 @@
   --shadow-plate: none;
   --shadow-soft: 0 14px 36px rgba(17, 17, 17, 0.12), 0 2px 8px rgba(17, 17, 17, 0.05);
 
-  --font-serif: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Goldman Sans', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Goldman Sans', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --rail-width: 264px;
@@ -242,8 +258,13 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.68;
+  line-height: 1.5;
+  font-variation-settings: 'DRKM' 0;
   transition: background-color 200ms ease, color 200ms ease;
+}
+
+html[data-theme="dark"] body {
+  font-variation-settings: 'DRKM' 1;
 }
 
 .ui-icon {
@@ -727,7 +748,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 }
 
 .prose p {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 11px;
   color: var(--ink-secondary);
 }
 
@@ -807,7 +828,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   font-family: var(--font-serif);
   font-size: 1.05rem;
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.28;
   font-variant-numeric: lining-nums;
   margin: 0;
   color: var(--ink-primary);
@@ -828,7 +849,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 
 .track-desc {
   font-size: 0.86rem;
-  line-height: 1.62;
+  line-height: 1.46;
   color: var(--ink-secondary);
   margin: 0;
 }
@@ -1448,7 +1469,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   font-family: var(--font-serif);
   font-size: var(--text-md);
   font-weight: 500;
-  line-height: 1.36;
+  line-height: 1.28;
   font-variant-numeric: lining-nums;
   margin: 0;
   color: var(--ink-primary);
@@ -1515,7 +1536,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 
 .pub-summary-copy {
   font-size: 0.8rem;
-  line-height: 1.56;
+  line-height: 1.48;
   color: var(--ink-secondary);
   margin: var(--space-2) 0 var(--space-3);
   padding: var(--space-3) var(--space-4);
@@ -1668,7 +1689,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   background: var(--bg-subtle);
   border: var(--border-subtle);
   font-size: 0.81rem;
-  line-height: 1.55;
+  line-height: 1.48;
   color: var(--ink-secondary);
 }
 
@@ -1716,11 +1737,12 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 
 .milestone-item {
   position: relative;
-  padding: 0 0 var(--space-4) var(--space-5);
+  padding: 0 0 13px var(--space-5);
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
   gap: var(--space-3);
   align-items: baseline;
+  line-height: 1.46;
 }
 
 .milestone-item:last-child {
@@ -2250,7 +2272,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   margin: 0;
   font-family: var(--font-serif);
   font-size: 0.96rem;
-  line-height: 1.64;
+  line-height: 1.52;
   color: var(--ink-primary);
 }
 
@@ -2506,7 +2528,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   font-size: 0.84rem;
   color: var(--ink-secondary);
   margin: 0;
-  line-height: 1.55;
+  line-height: 1.48;
 }
 
 .chess-status.solved {
@@ -2611,7 +2633,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
   font-family: var(--font-serif);
   font-size: var(--text-md);
   font-weight: 500;
-  line-height: 1.36;
+  line-height: 1.28;
   font-variant-numeric: lining-nums;
   color: var(--ink-primary);
 }
@@ -2635,7 +2657,7 @@ html[data-theme="dark"] .theme-toggle-btn svg {
 .paper-preview-summary {
   margin: 0;
   font-size: 0.8rem;
-  line-height: 1.54;
+  line-height: 1.48;
   color: var(--ink-secondary);
 }
 
